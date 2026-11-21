@@ -80,4 +80,4 @@ Para mudar o schema, crie um **changelog novo** em `server/src/main/resources/db
 
 ## Parando tudo
 
-Parar a tarefa do Gradle pode deixar a JVM da aplicação escutando na porta 8085; confira se a porta liberou e, se não, encerre o processo pelo PID. Os contêineres `webbudget-postgres` e `webbudget-maildev` continuam de pé até você rodar `docker compose down` em `server/`.
+Parar a tarefa do Gradle pode deixar a JVM da aplicação escutando na porta 8085; confira se a porta liberou e, se não, encerre o processo pelo PID. O Spring Boot costuma derrubar os contêineres `webbudget-postgres` e `webbudget-maildev` quando a aplicação encerra normalmente, mas eles podem continuar de pé se a JVM não terminar direito: nesse caso, rode `docker compose down` em `server/`.
