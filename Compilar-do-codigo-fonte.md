@@ -2,6 +2,8 @@
 
 As versões `alpha` do webBudget v4 **não geram release nem imagem Docker**. Quem quiser usá-las ou experimentá-las compila o código do [monorepo](https://github.com/web-budget/monorepo), como descrito aqui. Este guia vale também para quem quer rodar uma versão própria, com as suas alterações.
 
+**Por que compilar?** Enquanto a v4 está em `alpha`, o projeto não publica releases nem imagens: o que muda de uma alpha para a outra é o código da `main` ([[Lançamentos|Lancamentos]]). A última versão estável é a v3, em [arthurgregorio/web-budget](https://github.com/arthurgregorio/web-budget). Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
+
 ## Pré-requisitos
 
 | Ferramenta | Versão | Observação |
@@ -21,7 +23,7 @@ git clone https://github.com/web-budget/monorepo.git
 cd monorepo
 ```
 
-Para uma versão específica, troque para a tag ou o branch desejado antes de compilar (`git checkout <tag>`).
+Para uma versão específica, troque para o commit ou o branch desejado antes de compilar (`git checkout <commit>`). Ainda não há tags de release: o `main` traz o trabalho mais recente.
 
 ## 2. Compilar o server
 
@@ -140,4 +142,4 @@ cd server && ./gradlew test      # precisa do Docker
 cd client && pnpm test:run
 ```
 
-Os detalhes de testes e cobertura estão em [[Desenvolvimento do server]] e [[Desenvolvimento do client]].
+Os detalhes de testes e cobertura estão em [[Desenvolvimento local]].

@@ -1,6 +1,25 @@
-**webBudget**
+**[[Home]]**
 
-- [[Home]]
+**Começando**
+- [[Visão geral e funcionalidades|Visao geral e funcionalidades]]
+
+**Tecnologia e desenho**
+- [[Arquitetura]]
+- [[Stack do server]]
+- [[Stack do client]]
+- [[Modelo de segurança|Modelo de seguranca]]
+
+**Compilar e rodar**
 - [[Compilar a partir do código-fonte|Compilar do codigo fonte]]
-- [[Desenvolvimento do server]]
-- [[Desenvolvimento do client]]
+- [[Desenvolvimento local]]
+- [[Pipeline de CI]]
+
+**Configuração**
+- [[Variáveis de ambiente|Variaveis de ambiente]]
+- [[Perfis do Spring]]
+- [[Login com Google]]
+- [[E-mail]]
+
+**Projeto**
+- [[Lançamentos|Lancamentos]]
+- [[Contribuindo]]
