@@ -18,7 +18,7 @@ Um primeiro job, **Detect changed layers**, usa o `dorny/paths-filter` para deci
 ./gradlew koverXmlReport koverVerify
 ```
 
-Roda a suíte inteira (o Testcontainers sobe o PostgreSQL, que o jOOQ e os testes de integração exigem) e falha se a cobertura ficar abaixo dos pisos de `server/build.gradle.kts`: **99% de linhas, 99% de instruções e 91% de ramos**.
+Roda a suíte inteira (o Testcontainers sobe o PostgreSQL, que o jOOQ e os testes de integração exigem) e falha se a cobertura ficar abaixo dos pisos de `server/build.gradle.kts`: **99% de linhas, 99% de instruções e 92% de ramos**.
 
 **Test client** (Node 24 e pnpm pelo campo `packageManager`), nesta ordem:
 

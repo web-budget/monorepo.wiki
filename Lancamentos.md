@@ -4,7 +4,7 @@ Como as versões do webBudget são nomeadas e quando saem.
 
 ## Versões
 
-A versão em desenvolvimento é a **v4**. Cada versão corresponde a um [milestone](https://github.com/web-budget/monorepo/milestones) do repositório, e as versões `alpha` seguem o formato `v4.0.0-alphaN` (`v4.0.0-alpha1`, `v4.0.0-alpha2`...). O `alpha1` já foi concluído, e o trabalho em andamento está no milestone aberto. Toda issue entra num milestone, exceto spikes e itens de backlog, que ganham o milestone quando são agendados. O andamento fica no [Project do webBudget](https://github.com/orgs/web-budget/projects/7).
+A versão em desenvolvimento é a **v4**. Cada versão corresponde a um [milestone](https://github.com/web-budget/monorepo/milestones) do repositório, e as versões `alpha` seguem o formato `v4.0.0-alphaN` (`v4.0.0-alpha1`, `v4.0.0-alpha2`...). O `alpha1` e o `alpha2` já foram concluídos, e o trabalho em andamento está no milestone aberto (hoje o `alpha3`). Toda issue entra num milestone, exceto spikes e itens de backlog, que ganham o milestone quando são agendados. O andamento fica no [Project do webBudget](https://github.com/orgs/web-budget/projects/7).
 
 A última versão **estável** é a **v3**, no repositório [arthurgregorio/web-budget](https://github.com/arthurgregorio/web-budget).
 

@@ -69,7 +69,7 @@ O Prettier (`pnpm format`) formata o `src/` inteiro; num PR, formate só os arqu
 
 ## Testes
 
-- **Server:** os testes de integração rodam contra um PostgreSQL real subido pelo Testcontainers e não usam o `compose.yaml`. Um GreenMail recebe os e-mails. A suíte precisa manter **99% de linhas, 99% de instruções e 91% de ramos**.
+- **Server:** os testes de integração rodam contra um PostgreSQL real subido pelo Testcontainers e não usam o `compose.yaml`. Um GreenMail recebe os e-mails. A suíte precisa manter **99% de linhas, 99% de instruções e 92% de ramos**.
 - **Client:** o Vitest roda com jsdom, e os testes ficam ao lado do código, em arquivos `*.test.ts`. A cobertura exigida é de **100%**.
 
 Antes de abrir um PR, rode os mesmos comandos que o CI roda ([[Pipeline de CI]]).

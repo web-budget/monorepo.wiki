@@ -10,6 +10,7 @@ O server lê a configuração de variáveis de ambiente, com os padrões de `ser
 | `APPLICATION_FRONTEND_URL` | `http://localhost:8086` | endereço público do client, usado nos links e no rodapé dos e-mails |
 | `SPRING_PROFILES_ACTIVE` | nenhum (o `bootRun` usa `dev`) | perfil ativo, veja [[Perfis do Spring]] |
 | `REMOTE_IP_HEADER` | `X-Real-IP` | cabeçalho com o endereço real do cliente; só vale no perfil `prod` |
+| `SCHEDULING_ENABLED` | `true` | liga as tarefas agendadas, como os avisos de vencimento por e-mail |
 
 ## Banco de dados
 
@@ -29,7 +30,9 @@ O server lê a configuração de variáveis de ambiente, com os padrões de `ser
 | `MAIL_PASSWORD` | `maildev` | senha do SMTP |
 | `MAIL_DEFAULT_FROM_ADDRESS` | `noreply@webbudget.com.br` | remetente |
 | `MAIL_REPLY_TO_ADDRESS` | `noreply@webbudget.com.br` | endereço de resposta |
-| `MAIL_TIME_ZONE` | `America/Sao_Paulo` | fuso das datas escritas nos e-mails |
+| `MAIL_TIME_ZONE` | `America/Sao_Paulo` | fuso das datas escritas nos e-mails e dos horários dos avisos de vencimento |
+| `DUE_DATE_NOTICES_DAILY_CRON` | `0 0 7 * * *` | quando sai o aviso diário de vencimento (cron do Spring, seis campos) |
+| `DUE_DATE_NOTICES_WEEKLY_CRON` | `0 0 7 * * FRI` | quando sai o resumo semanal de vencimentos |
 
 Detalhes em [[E-mail]].
 
@@ -42,6 +45,8 @@ Detalhes em [[E-mail]].
 | `TRUSTED_DEVICE_EXPIRY` | `30d` | validade de um dispositivo confiável |
 | `LOGIN_LOCKOUT_MAX_ATTEMPTS` | `5` | falhas de senha (por e-mail e endereço) antes do bloqueio |
 | `LOGIN_LOCKOUT_BASE_DURATION` | `60s` | duração do primeiro bloqueio de senha |
+| `PASSWORD_CHANGE_LOCKOUT_MAX_ATTEMPTS` | `5` | falhas da senha atual (em Minha conta) antes do bloqueio |
+| `PASSWORD_CHANGE_LOCKOUT_BASE_DURATION` | `60s` | duração do primeiro bloqueio da troca de senha |
 | `TOTP_LOCKOUT_MAX_ATTEMPTS` | `5` | falhas de código TOTP antes do bloqueio |
 | `TOTP_LOCKOUT_BASE_DURATION` | `60s` | duração do primeiro bloqueio de TOTP |
 | `IP_LOCKOUT_MAX_ATTEMPTS` | `20` | falhas por endereço antes do bloqueio |

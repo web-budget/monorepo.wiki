@@ -10,7 +10,7 @@ O `server/` é a API do webBudget. As versões abaixo vêm do `server/build.grad
 
 ## Framework
 
-- **Spring Boot 4.1** com os starters `webmvc` (servlet, não WebFlux), `jooq`, `liquibase`, `security`, `validation`, `actuator`, `mail` e `oauth2-client` (só para o login com Google).
+- **Spring Boot 4.2** com os starters `webmvc` (servlet, não WebFlux), `jooq`, `liquibase`, `security`, `validation`, `actuator`, `mail` e `oauth2-client` (só para o login com Google).
 - **Threads virtuais** ligadas.
 - **Thymeleaf** só para renderizar os e-mails (sem o starter, só o `thymeleaf-spring6`), com um motor próprio.
 - **Jackson 3** com o módulo Kotlin.
@@ -33,7 +33,7 @@ O `server/` é a API do webBudget. As versões abaixo vêm do `server/build.grad
 - **JUnit 5**, com `maxParallelForks = 4`.
 - Os testes de integração rodam contra um PostgreSQL real (**Testcontainers**), sem MockK nem outro framework de mock. Todos estendem uma base que sobe a aplicação de verdade numa porta aleatória e entra como administrador.
 - **GreenMail** recebe os e-mails dos testes, e o `RestTestClient` chama a API com a cadeia do Spring Security inteira.
-- **Kover 0.9** mede a cobertura e o `koverVerify` impõe os pisos: **99% de linhas, 99% de instruções e 91% de ramos**. Os pisos só sobem, nunca descem. O código gerado do jOOQ fica fora da medição.
+- **Kover 0.9** mede a cobertura e o `koverVerify` impõe os pisos: **99% de linhas, 99% de instruções e 92% de ramos**. Os pisos só sobem, nunca descem. O código gerado do jOOQ fica fora da medição.
 
 ## Convenções
 

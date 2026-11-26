@@ -25,16 +25,17 @@ A autenticação é por **sessão no servidor**, guardada na memória do Tomcat:
 
 O TOTP é **obrigatório por padrão** (`TOTP_REQUIRED=true`; o perfil `dev` o desliga, veja [[Perfis do Spring]]). Ele usa um aplicativo autenticador (códigos de 6 dígitos a cada 30 segundos). No primeiro login depois de ligado, a pessoa lê um QR code e confirma o primeiro código; nos seguintes, o login pede o código. Um administrador pode resetar o TOTP de um usuário, que então cadastra de novo e recebe um aviso por e-mail.
 
-**Dispositivos confiáveis.** Depois de um código certo, a pessoa pode confiar no dispositivo, e o TOTP deixa de ser pedido ali por `TRUSTED_DEVICE_EXPIRY` (30 dias por padrão). O servidor guarda só o hash (SHA-256) do token, o cookie é `HttpOnly` e vale só para o dono. Cada usuário vê e revoga os seus dispositivos no menu do usuário, em **Dispositivos confiáveis**.
+**Dispositivos confiáveis.** Depois de um código certo, a pessoa pode confiar no dispositivo, e o TOTP deixa de ser pedido ali por `TRUSTED_DEVICE_EXPIRY` (30 dias por padrão). O servidor guarda só o hash (SHA-256) do token, o cookie é `HttpOnly` e vale só para o dono. Cada usuário vê e revoga os seus dispositivos em **Minha conta**, na aba **Segurança**.
 
 ## Limite de tentativas
 
-Quatro contadores protegem o login e o cadastro, com bloqueio progressivo (cada novo bloqueio dobra a duração, até 32 vezes a base). Os bloqueios respondem `429`:
+Cinco contadores protegem o login, a troca de senha e o cadastro, com bloqueio progressivo (cada novo bloqueio dobra a duração, até 32 vezes a base). Os bloqueios respondem `429`:
 
 | Limitador | Chave | Padrão |
 |---|---|---|
 | Senha | e-mail e endereço do cliente | 5 falhas, depois 60 s |
 | Código TOTP | e-mail e endereço do cliente | 5 falhas, depois 60 s |
+| Troca de senha | a conta logada | 5 falhas da senha atual, depois 60 s |
 | Endereço | só o endereço do cliente | 20 falhas em 15 min, depois 60 s |
 | Cadastro | só o endereço do cliente | 10 tentativas em 1 h, depois 15 min |
 

@@ -1,6 +1,6 @@
 # E-mail
 
-O webBudget envia e-mails de conta e de segurança por **SMTP**. A configuração é por variáveis de ambiente ([[Variáveis de ambiente|Variaveis de ambiente]]).
+O webBudget envia e-mails de conta, de segurança e de vencimento por **SMTP**. A configuração é por variáveis de ambiente ([[Variáveis de ambiente|Variaveis de ambiente]]).
 
 ## Configuração
 
@@ -23,7 +23,7 @@ O `server/compose.yaml` traz o **MailDev**, que captura os e-mails sem entregá-
 
 ## O que é enviado
 
-São nove modelos, em português do Brasil e em inglês, no idioma do destinatário:
+São onze modelos, em português do Brasil e em inglês, no idioma do destinatário:
 
 | E-mail | Quando sai |
 |---|---|
@@ -33,11 +33,15 @@ São nove modelos, em português do Brasil e em inglês, no idioma do destinatá
 | `account-approved` | um administrador aprova a conta |
 | `account-blocked` | um administrador bloqueia a conta |
 | `account-unblocked` | um administrador desbloqueia a conta |
-| `password-changed` | a senha muda pela recuperação ou por um administrador |
+| `password-changed` | a senha muda pela recuperação, por um administrador ou pela própria pessoa em Minha conta |
 | `totp-reset` | um administrador reseta o TOTP |
 | `google-linked` | uma conta local é vinculada ao Google |
+| `due-date-daily` | todo dia às 7h, quando algum movimento em aberto vence naquele dia |
+| `due-date-weekly` | toda sexta às 7h, com os movimentos em aberto que vencem na semana seguinte (segunda a domingo) |
 
-Os três últimos são avisos de segurança: dizem ao dono da conta o que mudou e quando.
+Os três modelos de aviso de segurança (`password-changed`, `totp-reset` e `google-linked`) dizem ao dono da conta o que mudou e quando.
+
+Os avisos de vencimento só saem quando há algo a avisar e vão para os usuários aprovados e ativos que têm a área `FINANCIAL` e não desligaram os avisos na aba Notificações de Minha conta. Os horários são cron e usam `MAIL_TIME_ZONE`: mude-os com `DUE_DATE_NOTICES_DAILY_CRON` e `DUE_DATE_NOTICES_WEEKLY_CRON` ([[Variáveis de ambiente|Variaveis de ambiente]]).
 
 ## Como o envio se comporta
 
