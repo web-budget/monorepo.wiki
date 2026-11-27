@@ -22,13 +22,13 @@ O trabalho tem três níveis, e o **tipo** da issue diz o nível:
 - **Tarefa** (`Task`): agrupa o server e o client de uma entrega, sob um épico. Tem uma branch de longa duração, `feature/<N>-<slug>`, onde as subtarefas se integram.
 - **Subtarefa** (`Feature`, `Maintenance` ou `Bug`): um pedaço de uma camada só (server, client ou infra e docs), com o próprio PR **contra a branch da tarefa**, nunca contra a `main`.
 
-As ligações entre as issues usam os recursos nativos do GitHub (sub-issues e "bloqueada por"), e uma dependência entre tarefas aponta para a tarefa, nunca para uma subtarefa dela. Toda issue nasce com tipo, milestone (exceto spikes e itens de backlog), assignee e um item no [Project do webBudget](https://github.com/orgs/web-budget/projects/7), com Status, Size, Camada e Prioridade preenchidos. Trabalho com telas novas ganha o label `design required` e passa por uma rodada de design antes do código.
+As ligações entre as issues usam os recursos nativos do GitHub (sub-issues e "bloqueada por"), e uma dependência entre tarefas aponta para a tarefa, nunca para uma subtarefa dela. Toda issue nasce com tipo, milestone (exceto spikes e itens de backlog), assignee e um item no [Project do webBudget](https://github.com/orgs/web-budget/projects/7), com Status, Size, Camada e Prioridade preenchidos. Uma tarefa que ainda não tem as regras decididas ganha o label `spec required` e só ganha subtarefas depois de a especificação ser decidida e escrita no corpo. Trabalho com telas novas ganha o label `design required` e passa por uma rodada de design antes do código. Com os dois labels, a ordem é especificação, design e subtarefas.
 
 O corpo de uma subtarefa segue o modelo Motivação, Dependências (opcional), Design, Fora de escopo e Critérios de aceite, detalhado o bastante para alguém implementar só por ele. Bugs e manutenção pequena usam Problema, Correção e, se preciso, Por quê.
 
 ## Uma issue, um pull request
 
-Um PR implementa exatamente uma issue e traz `Closes #N`, o **mesmo milestone** da issue e o assignee. Server, client e docs ou infra não dividem PR. Como o GitHub só honra o `Closes` quando o PR mira a branch padrão, o PR de uma subtarefa é vinculado à issue com uma chamada explícita do `gh`. O PR da tarefa para a `main` fecha a tarefa e todas as suas subtarefas, e só é aberto quando o responsável pelo projeto o pede, depois de validar o trabalho na branch da tarefa.
+Um PR implementa exatamente uma issue e traz `Closes #N`, o **mesmo milestone** da issue e o assignee. Server, client e docs ou infra não dividem PR. Como o GitHub só honra o `Closes` quando o PR mira a branch padrão, o PR de uma subtarefa é vinculado à issue com uma chamada explícita do `gh`. Os PRs das subtarefas formam uma [stack nativa do GitHub](https://docs.github.com/en/pull-requests/how-tos/stacked-pull-requests) (extensão `gh stack`) cuja base é a branch da tarefa, nunca a `main`. O merge do PR do topo leva todos os de baixo. O PR da tarefa para a `main` fecha a tarefa e todas as suas subtarefas, e só é aberto quando o responsável pelo projeto o pede, depois de validar o trabalho na branch da tarefa.
 
 ## Branches e commits
 
