@@ -12,6 +12,7 @@
 **Compilar e rodar**
 - [[Compilar a partir do código-fonte|Compilar do codigo fonte]]
 - [[Desenvolvimento local]]
+- [[Sample data]]
 - [[Pipeline de CI]]
 
 **Configuração**

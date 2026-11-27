@@ -22,6 +22,7 @@ O webBudget é um sistema livre e de código aberto para controle de finanças p
 **Compilar e rodar**
 - [[Compilar a partir do código-fonte|Compilar do codigo fonte]]: experimentar uma alpha.
 - [[Desenvolvimento local]]: mexer no código.
+- [[Sample data]]: o cadastro inicial de centros de custo e classificações.
 - [[Pipeline de CI]]: as verificações de um PR.
 
 **Configuração**
