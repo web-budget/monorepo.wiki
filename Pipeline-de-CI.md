@@ -1,12 +1,12 @@
 # Pipeline de CI
 
-Três workflows do GitHub Actions ficam em `.github/workflows/`, mais o Dependabot. Dois conferem o código e um constrói o client numa release ([[Lançamentos|Lancamentos]]).
+Três workflows do GitHub Actions ficam em `.github/workflows/`, mais o Dependabot. Dois conferem o código e um publica as imagens numa release ([[Lançamentos|Lancamentos]]).
 
 | Workflow | Roda em | O que faz |
 |---|---|---|
 | `ci.yml`, **CI** | todo pull request e todo push na `main` | testa o server e/ou o client, conforme o que mudou |
 | `codeql.yml`, **CodeQL** | pushes e PRs na `main`, e toda segunda-feira às 03:30 UTC | análise de código do GitHub |
-| `release.yml`, **Release** | uma release publicada, ou a execução manual | constrói o client com a versão e guarda o resultado como artefato |
+| `release.yml`, **Release** | uma release publicada | constrói e envia as imagens do server e do client para o `ghcr.io` |
 
 ## CI
 
@@ -37,7 +37,12 @@ Analisa o Kotlin/Java e o JavaScript/TypeScript, com o mesmo filtro de camadas d
 
 ## Release
 
-O workflow **Release** roda quando uma release do GitHub é publicada, ou à mão, informando a versão. Ele instala as dependências do client, roda `pnpm build` com `VITE_APP_VERSION` igual à tag e guarda `client/dist` como o artefato `client-<versão>`. Ele **não constrói o server nem publica imagens**. Nenhuma release foi publicada até aqui: as versões `alpha` são compiladas do código ([[Lançamentos|Lancamentos]]).
+O workflow **Release** roda quando uma release do GitHub é publicada (só esse gatilho: não há execução manual, porque um disparo manual não diria se é prerelease e enviaria a `latest`). Ele tem permissão `packages: write`, entra no `ghcr.io` com o `GITHUB_TOKEN` e tem dois jobs, que as releases `v4.0.0-rcN` e `v4.0.0` percorrem do mesmo jeito ([[Lançamentos|Lancamentos]]):
+
+- **Publish server image**: com JDK 25 e Gradle, roda `./gradlew bootBuildImage --imageName=ghcr.io/web-budget/server:<tag>` em `server/` (imagem por Cloud Native Buildpacks, sem Dockerfile) e envia a tag da release.
+- **Publish client image**: constrói o `client/Dockerfile` com `VITE_APP_VERSION` igual à tag e envia `ghcr.io/web-budget/client:<tag>`.
+
+A tag da release vai sempre. A `latest` só é enviada quando a release **não** é prerelease: os RCs não a movem, e ela passa a existir com o `v4.0.0`. Os pacotes `server` e `client` ficam ligados ao repositório pela label `org.opencontainers.image.source` das imagens, e ficar públicos é uma configuração da organização. Veja [[Instalação com Docker|Instalacao com Docker]] para usar as imagens.
 
 ## Dependabot
 

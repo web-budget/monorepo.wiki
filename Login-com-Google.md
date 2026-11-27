@@ -13,7 +13,7 @@ GOOGLE_AUTH_ENABLED=true \
 GOOGLE_CLIENT_ID=... \
 GOOGLE_CLIENT_SECRET=... \
 APPLICATION_FRONTEND_URL=https://seu-dominio \
-java -jar server-0.0.1-SNAPSHOT.jar
+java -jar server.jar
 ```
 
 `CLIENT_BASE_URL` (padrão: o valor de `APPLICATION_FRONTEND_URL`) é o endereço para onde o server leva o navegador ao fim do fluxo. O fluxo inteiro passa por `/private`, então ele funciona atrás do mesmo proxy do restante da API.

@@ -77,3 +77,23 @@ Veja [[Login com Google]].
 | `VITE_APP_VERSION` | vazio (a interface mostra `dev`) | versão exibida no menu lateral; informe-a ao rodar `pnpm build` |
 
 O client não tem variável para a URL da API: ele sempre fala com `/private/v1` na mesma origem.
+
+## Compose e scripts de instalação
+
+As variáveis abaixo são do `compose.yaml` da raiz, do `build-from-source/` e do `.env` (copiado do `example.env`), não do Spring: o compose as lê e repassa o que o server precisa ([[Instalação com Docker|Instalacao com Docker]]).
+
+| Variável | Padrão | O que faz |
+|---|---|---|
+| `WEBBUDGET_VERSION` | `latest` | tag das imagens `ghcr.io/web-budget/server` e `ghcr.io/web-budget/client`; a `latest` só existe a partir do `v4.0.0` (veja [[Lançamentos|Lancamentos]]) |
+| `WEB_PORT` | `8080` | porta da aplicação no host (nginx do client) |
+| `SERVER_IMAGE_TAG` | `latest` | tag da imagem local `webbudget/server`, só no `build-from-source/` |
+| `CLIENT_IMAGE_TAG` | `latest` | tag da imagem local `webbudget/client`, só no `build-from-source/` |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | `webbudget`, `sa_webbudget`, `sa_webbudget` | banco do container do Postgres; o compose repassa os mesmos valores ao server como `DATABASE_*` |
+
+O `TZ` e as demais variáveis do server estão nas seções acima e na [[Instalação com Docker|Instalacao com Docker]].
+
+## Fuso do container
+
+| Variável | Padrão | O que faz |
+|---|---|---|
+| `TZ` | o do container (o compose usa `America/Sao_Paulo`) | fuso da JVM do server, que decide o "hoje" do financeiro (vencimentos, período atual, avisos). A imagem do server não fixa o fuso. |

@@ -5,7 +5,7 @@ O webBudget é um monorepo com dois projetos construídos de forma independente:
 - **`server/`**: uma API REST em Kotlin, Spring Boot 4 e Java 25. Veja [[Stack do server]].
 - **`client/`**: uma aplicação de página única em Vue 3 e TypeScript. Veja [[Stack do client]].
 
-O único estado do sistema é o **PostgreSQL 18**. Não há imagem Docker nem Compose de produção: as versões `alpha` são compiladas do código ([[Compilar a partir do código-fonte|Compilar do codigo fonte]]).
+O único estado do sistema é o **PostgreSQL 18**. O webBudget roda em containers a partir das imagens publicadas no `ghcr.io` ([[Instalação com Docker|Instalacao com Docker]]) ou compilado do código ([[Compilar a partir do código-fonte|Compilar do codigo fonte]]).
 
 ```
 ┌─────────┐        ┌───────────────────┐  /private  ┌───────────────┐  JDBC  ┌───────────────┐

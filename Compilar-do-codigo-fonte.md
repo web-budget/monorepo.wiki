@@ -1,8 +1,6 @@
 # Compilar a partir do código-fonte
 
-As versões `alpha` do webBudget v4 **não geram release nem imagem Docker**. Quem quiser usá-las ou experimentá-las compila o código do [monorepo](https://github.com/web-budget/monorepo), como descrito aqui. Este guia vale também para quem quer rodar uma versão própria, com as suas alterações.
-
-**Por que compilar?** Enquanto a v4 está em `alpha`, o projeto não publica releases nem imagens: o que muda de uma alpha para a outra é o código da `main` ([[Lançamentos|Lancamentos]]). A última versão estável é a v3, em [arthurgregorio/web-budget](https://github.com/arthurgregorio/web-budget). Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
+Para rodar código que ainda não saiu numa release, ou uma versão própria com as suas alterações, compile o [monorepo](https://github.com/web-budget/monorepo): a pasta `build-from-source/` constrói as duas imagens Docker localmente e sobe o webBudget com elas. Para instalar uma versão **publicada** (`v4.0.0-rc1` em diante), use as imagens do `ghcr.io`, sem compilar: veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]]. Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
 
 ## Pré-requisitos
 
@@ -10,22 +8,43 @@ As versões `alpha` do webBudget v4 **não geram release nem imagem Docker**. Qu
 |---|---|---|
 | Git | qualquer | para clonar o repositório |
 | JDK | 25 | definido no `toolchain` de `server/build.gradle.kts` |
-| Docker | recente | **também para compilar**: a geração das classes do jOOQ sobe um PostgreSQL descartável (Testcontainers) |
-| Node | 24.15 ou mais novo | campo `engines` de `client/package.json` |
-| pnpm | 12.21.0 | campo `packageManager` de `client/package.json` |
+| Docker | recente | **também para compilar**: a geração das classes do jOOQ sobe um PostgreSQL descartável (Testcontainers), e a imagem do client é construída com ele |
+| Node | 24.15 ou mais novo | campo `engines` de `client/package.json`; só para o passo a passo sem Docker |
+| pnpm | 12.21.0 | campo `packageManager` de `client/package.json`; só para o passo a passo sem Docker |
 
-O Gradle não precisa ser instalado: o projeto traz o wrapper (`gradlew`, `gradlew.bat`), que baixa a versão certa (9.9.1) na primeira execução.
+O Gradle não precisa ser instalado: o projeto traz o wrapper (`gradlew`, `gradlew.bat`), que baixa a versão certa na primeira execução.
 
-## 1. Baixar o código
+## Baixar o código
 
 ```bash
 git clone https://github.com/web-budget/monorepo.git
 cd monorepo
 ```
 
-Para uma versão específica, troque para o commit ou o branch desejado antes de compilar (`git checkout <commit>`). Ainda não há tags de release: o `main` traz o trabalho mais recente.
+Para uma versão específica, troque para a tag ou o commit desejado antes de compilar (`git checkout v4.0.0-rc1`). Sem trocar, o `main` traz o trabalho mais recente.
 
-## 2. Compilar o server
+## Com Docker: `build-from-source/`
+
+A pasta `build-from-source/` tem o que falta para subir o webBudget inteiro a partir do código: os scripts de construção, um `compose.yaml` que usa as imagens locais e um `example.env`.
+
+```bash
+./build-from-source/build.sh        # Git Bash ou Linux
+./build-from-source/build.ps1       # PowerShell
+```
+
+O script roda o `./gradlew bootBuildImage` em `server/` (imagem `webbudget/server`, por Cloud Native Buildpacks) e o `docker build` em `client/` (imagem `webbudget/client`, com o nginx). As tags vêm de `SERVER_IMAGE_TAG` e `CLIENT_IMAGE_TAG` do `.env` da pasta (padrão `latest`). Depois, a partir de `build-from-source/`:
+
+```bash
+docker compose up -d
+```
+
+e a aplicação abre em <http://localhost:8080>. O `.env` é opcional (copie o `example.env` para ajustar a porta, o e-mail e o resto): o compose é o mesmo da [[Instalação com Docker|Instalacao com Docker]], trocando as imagens publicadas pelas locais, e o primeiro acesso, o fuso, o backup e o e-mail funcionam como descrito lá.
+
+## Sem Docker: passo a passo manual
+
+As seções abaixo compilam e rodam as duas partes à mão, sem imagens.
+
+### 1. Compilar o server
 
 A partir de `server/`, com o Docker ligado:
 
@@ -36,9 +55,9 @@ cd server
 
 No Windows, use `gradlew.bat bootJar`.
 
-O resultado é um único JAR executável em `server/build/libs/server-0.0.1-SNAPSHOT.jar`. O número da versão vem do `build.gradle.kts` e não acompanha as tags do repositório.
+O resultado é um único JAR executável em `server/build/libs/server.jar`. O número da versão do `build.gradle.kts` não acompanha as tags do repositório.
 
-## 3. Compilar o client
+### 2. Compilar o client
 
 A partir de `client/`:
 
@@ -51,12 +70,12 @@ pnpm build
 O `pnpm build` confere os tipos (`vue-tsc`) e gera os arquivos estáticos em `client/dist/`. Para que a versão apareça na interface, informe-a na compilação, como faz o workflow de release:
 
 ```bash
-VITE_APP_VERSION=v4.0.0-alpha2 pnpm build
+VITE_APP_VERSION=v4.0.0-rc1 pnpm build
 ```
 
 Sem a variável, a interface mostra `dev`.
 
-## 4. Preparar o banco e o e-mail
+### 3. Preparar o banco e o e-mail
 
 O server precisa de um **PostgreSQL 18** e de um servidor **SMTP** (para os e-mails de conta e de aviso de segurança). O esquema do banco é criado e atualizado sozinho pelo Liquibase na subida.
 
@@ -74,7 +93,7 @@ docker compose up -d
 
 Em uso real, aponte o server para o seu próprio PostgreSQL e SMTP pelas variáveis da próxima seção.
 
-## 5. Rodar o server
+### 4. Rodar o server
 
 Com o banco no ar, a partir de `server/`:
 
@@ -82,7 +101,7 @@ Com o banco no ar, a partir de `server/`:
 ADMIN_DEFAULT_PASSWORD=troque-esta-senha \
 TOTP_REQUIRED=false \
 APPLICATION_FRONTEND_URL=http://localhost:4173 \
-java -jar build/libs/server-0.0.1-SNAPSHOT.jar
+java -jar build/libs/server.jar
 ```
 
 O server escuta na porta 8085. Na primeira subida, ele cria o usuário `admin@webbudget.com.br`:
@@ -94,7 +113,7 @@ Troque a senha depois do primeiro acesso.
 
 `TOTP_REQUIRED=false` dispensa a verificação em dois fatores, útil só para experimentar. Sem ela (o padrão é `true`), o primeiro acesso pede o cadastro de um aplicativo autenticador. `APPLICATION_FRONTEND_URL` é o endereço público do client, usado nos links dos e-mails.
 
-### Variáveis de ambiente
+#### Variáveis de ambiente
 
 As principais, com os padrões de `server/src/main/resources/application.yaml` (que lista todas):
 
@@ -119,7 +138,7 @@ As principais, com os padrões de `server/src/main/resources/application.yaml` (
 
 O perfil ativo vem de `SPRING_PROFILES_ACTIVE`. O `bootRun` usa o perfil `dev` (log detalhado e TOTP dispensado); com `java -jar`, nenhum perfil é ativado por padrão.
 
-## 6. Servir o client
+### 5. Servir o client
 
 O client é um conjunto de arquivos estáticos que chama a API em `/private/v1`, **no mesmo endereço de onde foi carregado**. Por isso, quem serve o `dist/` precisa encaminhar `/private` para o server e devolver o `index.html` para as rotas da aplicação.
 

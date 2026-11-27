@@ -10,6 +10,7 @@
 - [[Modelo de segurança|Modelo de seguranca]]
 
 **Compilar e rodar**
+- [[Instalação com Docker|Instalacao com Docker]]
 - [[Compilar a partir do código-fonte|Compilar do codigo fonte]]
 - [[Desenvolvimento local]]
 - [[Sample data]]

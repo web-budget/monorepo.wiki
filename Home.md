@@ -6,7 +6,7 @@ O webBudget é um sistema livre e de código aberto para controle de finanças p
 - **Código e issues:** https://github.com/web-budget/monorepo
 - **Versão estável:** a 3, em https://github.com/arthurgregorio/web-budget
 
-> A versão 4 está em desenvolvimento e ainda em fase `alpha`. As versões `alpha` **não geram release nem imagem Docker**: quem quiser experimentá-las compila o código. Veja [[Compilar a partir do código-fonte|Compilar do codigo fonte]] e [[Lançamentos|Lancamentos]].
+> A versão 4 está em desenvolvimento. Os alphas só organizaram o trabalho; a partir do `v4.0.0-rc1` cada versão sai como release do GitHub, com imagens Docker no `ghcr.io`. Veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]].
 
 ## Onde encontrar cada coisa
 
@@ -20,7 +20,8 @@ O webBudget é um sistema livre e de código aberto para controle de finanças p
 - [[Modelo de segurança|Modelo de seguranca]]
 
 **Compilar e rodar**
-- [[Compilar a partir do código-fonte|Compilar do codigo fonte]]: experimentar uma alpha.
+- [[Instalação com Docker|Instalacao com Docker]]: instalar uma versão publicada, com as imagens do `ghcr.io`.
+- [[Compilar a partir do código-fonte|Compilar do codigo fonte]]: rodar a `main` ainda não lançada.
 - [[Desenvolvimento local]]: mexer no código.
 - [[Sample data]]: o cadastro inicial de centros de custo e classificações.
 - [[Pipeline de CI]]: as verificações de um PR.
