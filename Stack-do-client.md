@@ -16,6 +16,7 @@ O `client/` é a interface web do webBudget. As versões vêm do `client/package
 - **axios**, usado só em `src/api/`, sempre na mesma origem (`/private/v1`). O interceptor converte toda falha em um `ApiError`.
 - **vue-i18n 11**, com os catálogos `pt_BR.json` e `en_US.json` sempre com as mesmas chaves. O idioma vem do perfil da sessão, depois da escolha guardada no navegador, depois do navegador.
 - **vee-validate** com **Zod 4** nos formulários.
+- **Chart.js 4** com **vue-chartjs** nos gráficos dos dashboards.
 - **vue-sonner** para avisos e **VueUse** para utilitários.
 
 ## Interface

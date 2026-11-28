@@ -61,3 +61,5 @@ Os grupos são centros de custo pai, e o nome completo dos filhos segue o format
 
 - **Despesa (33):** Aluguel ou prestação, Condomínio, Energia, Água, Gás, Internet e telefone, Manutenção da casa, Móveis e eletrodomésticos, Mercado, Refeições fora, Delivery, Combustível ou recarga, Transporte público e apps, Manutenção do veículo, Estacionamento e pedágio, Seguro do veículo, Plano de saúde, Consultas e exames, Farmácia, Academia e esportes, Mensalidade escolar, Cursos e livros, Passeios e eventos, Viagens, Streaming e assinaturas, Vestuário, Cuidados pessoais, Presentes e doações, Pets, Impostos e taxas, Tarifas bancárias e juros, Parcela de dívida e Outras despesas.
 - **Receita (8):** Salário, 13º e férias, Renda extra e serviços, Rendimentos, Reembolsos, Restituições, Venda de bens e Outras receitas.
+
+"Outras despesas" e "Outras receitas" vêm marcadas como **genéricas**, a marcação que o bloco Confiabilidade da Visão geral usa para medir o peso do que não foi classificado ([[Visão geral e funcionalidades|Visao geral e funcionalidades]]).

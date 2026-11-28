@@ -51,6 +51,7 @@ Opcional. Quem entra pela primeira vez com o Google cria uma conta `PENDING` ati
 
 - Senhas ficam com **BCrypt** (força 11). O limite de 72 bytes é o do BCrypt.
 - O **segredo do TOTP fica em texto puro** em `administration.users.totp_secret`; cifrá-lo em repouso é um trabalho futuro.
+- A **senha do SMTP** fica cifrada com **AES-256-GCM**, com a chave de `MAIL_ENCRYPTION_KEY`, e nunca volta nas respostas da API ([[E-mail]]).
 - O token de vínculo do Google fica só na memória, por 10 minutos.
 
 ## Transporte

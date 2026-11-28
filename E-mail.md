@@ -9,7 +9,9 @@ O webBudget envia e-mails de conta, de segurança e de vencimento por **SMTP**. 
 3. Mande um **e-mail de teste**. Ele sai na hora, no seu idioma, e mostra o motivo quando o servidor recusa.
 4. **Ligue o envio.** Só dá para ligar com um servidor salvo, e dá para desligar sempre; o teste funciona mesmo com o envio desligado.
 
-A senha salva nunca volta nas respostas da API: para trocar o servidor sem mexer na senha, deixe o campo em branco. Apagar o usuário apaga também a senha.
+A senha salva nunca volta nas respostas da API: para trocar o servidor sem mexer na senha, deixe o campo em branco. Apagar o usuário apaga também a senha, e trocar o usuário sem informar uma senha nova também, para a senha do usuário anterior não passar ao novo.
+
+O e-mail de teste diz por que não saiu: sem servidor salvo, com uma senha salva e sem a `MAIL_ENCRYPTION_KEY`, com uma senha que a chave atual não decifra (a chave foi trocada) ou com a recusa do próprio servidor SMTP. Nos dois casos da chave, digite a senha de novo depois de acertar a `MAIL_ENCRYPTION_KEY`.
 
 **Sem servidor salvo, ou com o envio desligado, nenhum e-mail sai e o resto do sistema funciona normalmente**: o auto-cadastro, a recuperação de senha e os demais fluxos continuam na tela, e o server só registra no log que o envio foi ignorado (`WARN` quando o e-mail não está configurado, `INFO` quando está desligado).
 

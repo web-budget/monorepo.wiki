@@ -4,9 +4,9 @@ O webBudget é um sistema livre e de código aberto para controle de finanças p
 
 - **Site:** https://webbudget.com.br/
 - **Código e issues:** https://github.com/web-budget/monorepo
-- **Versão estável:** a 3, em https://github.com/arthurgregorio/web-budget
+- **Versão 3:** continua no repositório https://github.com/arthurgregorio/web-budget
 
-> A versão 4 está em desenvolvimento. Os alphas só organizaram o trabalho; a partir do `v4.0.0-rc1` cada versão sai como release do GitHub, com imagens Docker no `ghcr.io`. Veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]].
+> A versão 4 sai em release candidates (`v4.0.0-rc1`, `v4.0.0-rc2`...) até o `v4.0.0`. Cada versão é uma release do GitHub, com imagens Docker no `ghcr.io`. Veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]].
 
 ## Onde encontrar cada coisa
 

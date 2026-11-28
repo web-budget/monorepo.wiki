@@ -20,7 +20,7 @@ O único estado do sistema é o **PostgreSQL 18**. O webBudget roda em container
 
 ## Uma origem só
 
-O navegador fala apenas com o servidor web do client. Ele entrega a aplicação, devolve o `index.html` para as rotas do front e encaminha tudo o que começa com `/private` para o server. Em desenvolvimento, quem faz isso é o Vite (porta 8086, com proxy para a 8085); numa instalação própria, é o servidor web de sua escolha ([[Compilar a partir do código-fonte|Compilar do codigo fonte]]).
+O navegador fala apenas com o servidor web do client. Ele entrega a aplicação, devolve o `index.html` para as rotas do front e encaminha tudo o que começa com `/private` para o server. Em desenvolvimento, quem faz isso é o Vite (porta 8086, com proxy para a 8085); na instalação com Docker, é o nginx da imagem do client ([[Instalação com Docker|Instalacao com Docker]]); compilando à mão, é o servidor web de sua escolha ([[Compilar a partir do código-fonte|Compilar do codigo fonte]]).
 
 Como a aplicação e a API compartilham a origem, não há CORS, o client não conhece a URL da API e não guarda token: a sessão é um cookie do navegador que o client nunca lê.
 
