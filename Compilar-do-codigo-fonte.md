@@ -64,7 +64,7 @@ Sem a variável, a interface mostra `dev`.
 
 ### 3. Preparar o banco e o e-mail
 
-O server precisa de um **PostgreSQL 18** e de um servidor **SMTP** (para os e-mails de conta e de aviso de segurança). O esquema do banco é criado e atualizado sozinho pelo Liquibase na subida.
+O server precisa de um **PostgreSQL 18**. Os e-mails (de conta e de aviso de segurança) saem por um servidor **SMTP** que o administrador configura na tela depois da subida ([[E-mail]]); sem ele, nada é enviado e o resto funciona. O esquema do banco é criado e atualizado sozinho pelo Liquibase na subida.
 
 Para experimentar, o `server/compose.yaml` sobe os dois, com a configuração que o server já usa por padrão:
 
@@ -78,7 +78,7 @@ docker compose up -d
 | PostgreSQL 18 | `localhost:5433`, banco `webbudget`, usuário e senha `sa_webbudget` | dados |
 | MailDev | SMTP em `localhost:1025`, caixa de entrada em <http://localhost:1080> | captura os e-mails enviados, sem entregá-los |
 
-Em uso real, aponte o server para o seu próprio PostgreSQL e SMTP pelas variáveis da próxima seção.
+Em uso real, aponte o server para o seu próprio PostgreSQL pelas variáveis da próxima seção e configure o SMTP pela tela ([[E-mail]]).
 
 ### 4. Rodar o server
 
@@ -111,12 +111,7 @@ As principais, com os padrões de `server/src/main/resources/application.yaml` (
 | `DATABASE_PASSWORD` | `sa_webbudget` | senha do banco |
 | `APPLICATION_PORT` | `8085` | porta do server |
 | `APPLICATION_FRONTEND_URL` | `http://localhost:8086` | endereço do client, usado nos links dos e-mails |
-| `MAIL_HOST` | `localhost` | servidor SMTP |
-| `MAIL_PORT` | `1025` | porta do SMTP |
-| `MAIL_USER` | `maildev` | usuário do SMTP |
-| `MAIL_PASSWORD` | `maildev` | senha do SMTP |
-| `MAIL_DEFAULT_FROM_ADDRESS` | `noreply@webbudget.com.br` | remetente dos e-mails |
-| `MAIL_REPLY_TO_ADDRESS` | `noreply@webbudget.com.br` | endereço de resposta |
+| `MAIL_ENCRYPTION_KEY` | vazio | chave que cifra a senha do SMTP salva no banco (32 bytes em base64, `openssl rand -base64 32`); o servidor de e-mail se configura na tela, veja [[E-mail]] |
 | `MAIL_TIME_ZONE` | `America/Sao_Paulo` | fuso horário usado nos e-mails |
 | `ADMIN_DEFAULT_PASSWORD` | vazio (senha aleatória) | senha inicial do administrador |
 | `TOTP_REQUIRED` | `true` | exige verificação em dois fatores |

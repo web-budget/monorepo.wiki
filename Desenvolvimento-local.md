@@ -23,7 +23,7 @@ A aplicação sobe na porta **8085** com o perfil `dev` ([[Perfis do Spring]]: l
 | Serviço | Endereço |
 |---|---|
 | PostgreSQL 18 | `localhost:5433`, banco `webbudget`, usuário e senha `sa_webbudget` |
-| MailDev | SMTP em `localhost:1025` e caixa de entrada em http://localhost:1080 |
+| MailDev | SMTP em `localhost:1025`, sem usuário nem senha, e caixa de entrada em http://localhost:1080; o server só o usa depois de você salvá-lo como servidor de e-mail ([[E-mail]]) |
 
 Não é preciso rodar `docker compose up` à mão. Na primeira subida, o usuário `admin@webbudget.com.br` é criado com uma senha aleatória, que aparece no log; para escolher a senha, informe `ADMIN_DEFAULT_PASSWORD` ao subir:
 

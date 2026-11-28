@@ -25,7 +25,7 @@ cp example.env .env
 ```
 
 2. Informe a versão no `.env`: `WEBBUDGET_VERSION=v4.0.0-rc1`, ou a tag da release que quiser. A tag `latest` só existe a partir do `v4.0.0`, porque os RCs são publicados como prerelease e não a movem (veja [[Lançamentos|Lancamentos]]). Sem a variável, o compose pede a `latest`, que até lá não existe.
-3. Ajuste o e-mail, o fuso e o endereço público (as seções abaixo).
+3. Gere a `MAIL_ENCRYPTION_KEY` e ajuste o fuso e o endereço público (as seções abaixo).
 4. Suba tudo:
 
 ```bash
@@ -38,7 +38,7 @@ Os pacotes `ghcr.io/web-budget/server` e `ghcr.io/web-budget/client` precisam es
 
 ## Variáveis do `.env`
 
-O `example.env` traz todas, com os padrões que funcionam de saída, menos o e-mail. As do compose:
+O `example.env` traz todas, com os padrões que funcionam de saída, menos a `MAIL_ENCRYPTION_KEY`, que você gera. As do compose:
 
 | Variável | Padrão | O que faz |
 |---|---|---|
@@ -48,11 +48,19 @@ O `example.env` traz todas, com os padrões que funcionam de saída, menos o e-m
 | `APPLICATION_FRONTEND_URL` | `http://localhost:8080` | endereço público, usado nos links dos e-mails e no retorno do login com Google |
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | `webbudget`, `sa_webbudget`, `sa_webbudget` | banco; o server recebe os mesmos valores |
 
-As demais (`ADMIN_DEFAULT_PASSWORD`, `TOTP_REQUIRED`, `GOOGLE_*`, `MAIL_*`) são as do server, descritas em [[Variáveis de ambiente|Variaveis de ambiente]].
+As demais (`ADMIN_DEFAULT_PASSWORD`, `TOTP_REQUIRED`, `GOOGLE_*`, `MAIL_ENCRYPTION_KEY`, `MAIL_TIME_ZONE`) são as do server, descritas em [[Variáveis de ambiente|Variaveis de ambiente]].
 
 ### E-mail
 
-O `example.env` deixa as variáveis `MAIL_*` preenchidas como modelo de um SMTP real: troque pelos dados do seu provedor. Sem um SMTP válido, os e-mails de conta (ativação, aprovação, recuperação de senha) e os avisos de vencimento falham: o server continua funcionando, só não envia. Veja [[E-mail]].
+O servidor de e-mail não vai no `.env`: depois do primeiro acesso, o administrador o configura na tela **Configurações → E-mail**, manda um e-mail de teste e liga o envio, sem reiniciar nada. No `.env` vai só a `MAIL_ENCRYPTION_KEY`, a chave que cifra a senha do SMTP no banco. Gere uma e cole no `.env`:
+
+```bash
+openssl rand -base64 32
+```
+
+Guarde a chave: perdê-la ou trocá-la obriga a digitar a senha do SMTP de novo. Sem a chave o server sobe, mas não salva a senha do SMTP.
+
+Enquanto não há servidor salvo, ou com o envio desligado, nenhum e-mail sai (conta, recuperação de senha, avisos de vencimento) e o resto do sistema funciona normalmente. Veja [[E-mail]].
 
 ### Fuso
 

@@ -24,17 +24,20 @@ O server lê a configuração de variáveis de ambiente, com os padrões de `ser
 
 | Variável | Padrão | O que faz |
 |---|---|---|
-| `MAIL_HOST` | `localhost` | servidor SMTP |
-| `MAIL_PORT` | `1025` | porta do SMTP |
-| `MAIL_USER` | `maildev` | usuário do SMTP |
-| `MAIL_PASSWORD` | `maildev` | senha do SMTP |
-| `MAIL_DEFAULT_FROM_ADDRESS` | `noreply@webbudget.com.br` | remetente |
-| `MAIL_REPLY_TO_ADDRESS` | `noreply@webbudget.com.br` | endereço de resposta |
+| `MAIL_ENCRYPTION_KEY` | vazio | chave que cifra a senha do SMTP no banco: 32 bytes em base64 (`web-budget.mail.encryption-key`) |
 | `MAIL_TIME_ZONE` | `America/Sao_Paulo` | fuso das datas escritas nos e-mails e dos horários dos avisos de vencimento |
 | `DUE_DATE_NOTICES_DAILY_CRON` | `0 0 7 * * *` | quando sai o aviso diário de vencimento (cron do Spring, seis campos) |
 | `DUE_DATE_NOTICES_WEEKLY_CRON` | `0 0 7 * * FRI` | quando sai o resumo semanal de vencimentos |
 
-Detalhes em [[E-mail]].
+O servidor SMTP, o remetente e o responder-para não são variáveis: o administrador os salva na tela Configurações → E-mail, e o server os lê do banco a cada envio ([[E-mail]]).
+
+A `MAIL_ENCRYPTION_KEY` vem vazia. Sem ela o server sobe e envia e-mails, mas não consegue salvar a senha do SMTP (um servidor sem usuário e senha continua valendo). Para gerar uma chave:
+
+```bash
+openssl rand -base64 32
+```
+
+Uma chave que não está em base64, ou que não tem 32 bytes, impede o server de subir. Guarde a chave: perdê-la ou trocá-la deixa a senha salva ilegível, e é preciso digitar a senha do SMTP de novo na tela.
 
 ## Segurança
 
