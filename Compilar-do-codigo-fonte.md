@@ -1,6 +1,6 @@
 # Compilar a partir do código-fonte
 
-Para rodar código que ainda não saiu numa release, ou uma versão própria com as suas alterações, compile o [monorepo](https://github.com/web-budget/monorepo): a pasta `build-from-source/` constrói as duas imagens Docker localmente e sobe o webBudget com elas. Para instalar uma versão **publicada** (`v4.0.0-rc1` em diante), use as imagens do `ghcr.io`, sem compilar: veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]]. Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
+Para rodar código que ainda não saiu numa release, ou uma versão própria com as suas alterações, compile o [monorepo](https://github.com/web-budget/monorepo). Com Docker, a pasta `build-from-source/` do repositório [web-budget/docker](https://github.com/web-budget/docker) constrói as duas imagens localmente e sobe o webBudget com elas. Para instalar uma versão **publicada** (`v4.0.0-rc1` em diante), use as imagens do `ghcr.io`, sem compilar: veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]]. Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
 
 ## Pré-requisitos
 
@@ -25,20 +25,7 @@ Para uma versão específica, troque para a tag ou o commit desejado antes de co
 
 ## Com Docker: `build-from-source/`
 
-A pasta `build-from-source/` tem o que falta para subir o webBudget inteiro a partir do código: os scripts de construção, um `compose.yaml` que usa as imagens locais e um `example.env`.
-
-```bash
-./build-from-source/build.sh        # Git Bash ou Linux
-./build-from-source/build.ps1       # PowerShell
-```
-
-O script roda o `./gradlew bootBuildImage` em `server/` (imagem `webbudget/server`, por Cloud Native Buildpacks) e o `docker build` em `client/` (imagem `webbudget/client`, com o nginx). As tags vêm de `SERVER_IMAGE_TAG` e `CLIENT_IMAGE_TAG` do `.env` da pasta (padrão `latest`). Depois, a partir de `build-from-source/`:
-
-```bash
-docker compose up -d
-```
-
-e a aplicação abre em <http://localhost:8080>. O `.env` é opcional (copie o `example.env` para ajustar a porta, o e-mail e o resto): o compose é o mesmo da [[Instalação com Docker|Instalacao com Docker]], trocando as imagens publicadas pelas locais, e o primeiro acesso, o fuso, o backup e o e-mail funcionam como descrito lá.
+O caminho com Docker fica na pasta [`build-from-source/`](https://github.com/web-budget/docker/tree/main/build-from-source) do repositório [web-budget/docker](https://github.com/web-budget/docker): os scripts constroem as imagens a partir do monorepo e um compose sobe o webBudget com elas. O passo a passo está no README dessa pasta.
 
 ## Sem Docker: passo a passo manual
 

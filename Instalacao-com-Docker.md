@@ -4,7 +4,7 @@ Como instalar o webBudget com as imagens publicadas no `ghcr.io`, sem compilar n
 
 ## O que sobe
 
-O `compose.yaml` da raiz do [monorepo](https://github.com/web-budget/monorepo) sobe três containers numa rede só:
+O `compose.yaml` do repositório [web-budget/docker](https://github.com/web-budget/docker) sobe três containers numa rede só:
 
 | Container | Imagem | Papel |
 |---|---|---|
@@ -12,11 +12,18 @@ O `compose.yaml` da raiz do [monorepo](https://github.com/web-budget/monorepo) s
 | `webbudget-server` | `ghcr.io/web-budget/server` | a API (Spring Boot, porta 8085 só dentro da rede) |
 | `webbudget-client` | `ghcr.io/web-budget/client` | o nginx que serve a interface e encaminha `/private` para o server; é o único que publica porta (8080 por padrão) |
 
-Os pré-requisitos são o Docker com o Compose, o `compose.yaml` e o `example.env` da raiz do repositório.
+Os pré-requisitos são o Docker com o Compose, o `compose.yaml` e o `example.env` do repositório [web-budget/docker](https://github.com/web-budget/docker).
 
 ## Instalar
 
-1. Copie o `example.env` para `.env`, na mesma pasta do `compose.yaml`.
+1. Clone o [web-budget/docker](https://github.com/web-budget/docker) (ou baixe só o `compose.yaml` e o `example.env`) e copie o `example.env` para `.env`, na mesma pasta do `compose.yaml`:
+
+```bash
+git clone https://github.com/web-budget/docker.git webbudget
+cd webbudget
+cp example.env .env
+```
+
 2. Informe a versão no `.env`: `WEBBUDGET_VERSION=v4.0.0-rc1`, ou a tag da release que quiser. A tag `latest` só existe a partir do `v4.0.0`, porque os RCs são publicados como prerelease e não a movem (veja [[Lançamentos|Lancamentos]]). Sem a variável, o compose pede a `latest`, que até lá não existe.
 3. Ajuste o e-mail, o fuso e o endereço público (as seções abaixo).
 4. Suba tudo:
@@ -62,7 +69,7 @@ Entre em <http://localhost:8080> e troque a senha depois do primeiro acesso. Com
 
 ## Backup
 
-Os scripts `backup.sh` e `backup.ps1`, na raiz do repositório, rodam o `pg_dump` dentro do container `webbudget-postgres` e copiam o arquivo para `backups/webbudget-backup-AAAAMMDD-HHMMSS.sql`:
+Os scripts `backup.sh` e `backup.ps1`, na raiz do repositório [web-budget/docker](https://github.com/web-budget/docker), rodam o `pg_dump` dentro do container `webbudget-postgres` e copiam o arquivo para `backups/webbudget-backup-AAAAMMDD-HHMMSS.sql`:
 
 ```bash
 ./backup.sh            # só os dados (padrão)

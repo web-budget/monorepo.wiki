@@ -80,7 +80,7 @@ O client não tem variável para a URL da API: ele sempre fala com `/private/v1`
 
 ## Compose e scripts de instalação
 
-As variáveis abaixo são do `compose.yaml` da raiz, do `build-from-source/` e do `.env` (copiado do `example.env`), não do Spring: o compose as lê e repassa o que o server precisa ([[Instalação com Docker|Instalacao com Docker]]).
+As variáveis abaixo são do `compose.yaml`, do `build-from-source/` e do `.env` (copiado do `example.env`), todos do repositório [web-budget/docker](https://github.com/web-budget/docker), não do Spring: o compose as lê e repassa o que o server precisa ([[Instalação com Docker|Instalacao com Docker]]).
 
 | Variável | Padrão | O que faz |
 |---|---|---|
