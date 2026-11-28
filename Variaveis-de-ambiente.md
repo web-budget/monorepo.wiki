@@ -89,6 +89,8 @@ As variáveis abaixo são do `compose.yaml`, do `build-from-source/` e do `.env`
 |---|---|---|
 | `WEBBUDGET_VERSION` | `latest` | tag das imagens `ghcr.io/web-budget/server` e `ghcr.io/web-budget/client`; a `latest` só existe a partir do `v4.0.0` (veja [[Lançamentos|Lancamentos]]) |
 | `WEB_PORT` | `8080` | porta da aplicação no host (nginx do client) |
+| `WEBBUDGET_REF` | `main` | branch ou tag do monorepo que o `build.sh` e o `build.ps1` baixam, só no `build-from-source/`; o nome também vira a versão mostrada no menu lateral ([[Compilar a partir do código-fonte|Compilar do codigo fonte]]) |
+| `WEBBUDGET_SOURCE` | vazia | caminho de um clone local do monorepo, só no `build-from-source/`; quando informado, o build usa esse código como está e não baixa nada |
 | `SERVER_IMAGE_TAG` | `latest` | tag da imagem local `webbudget/server`, só no `build-from-source/` |
 | `CLIENT_IMAGE_TAG` | `latest` | tag da imagem local `webbudget/client`, só no `build-from-source/` |
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | `webbudget`, `sa_webbudget`, `sa_webbudget` | banco do container do Postgres; o compose repassa os mesmos valores ao server como `DATABASE_*` |

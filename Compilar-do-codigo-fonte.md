@@ -1,20 +1,67 @@
 # Compilar a partir do código-fonte
 
-Para rodar código que ainda não saiu numa release, ou uma versão própria com as suas alterações, compile o [monorepo](https://github.com/web-budget/monorepo). Com Docker, a pasta `build-from-source/` do repositório [web-budget/docker](https://github.com/web-budget/docker) constrói as duas imagens localmente e sobe o webBudget com elas. Para instalar uma versão **publicada** (`v4.0.0-rc1` em diante), use as imagens do `ghcr.io`, sem compilar: veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]]. Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
+Para rodar código que ainda não saiu numa release, ou uma versão própria com as suas alterações, compile o [monorepo](https://github.com/web-budget/monorepo). O caminho mais curto é o repositório [web-budget/docker](https://github.com/web-budget/docker): os scripts de `build-from-source/` baixam o monorepo, constroem as duas imagens localmente e um compose sobe o webBudget com elas. Para instalar uma versão **publicada** (`v4.0.0-rc1` em diante), use as imagens do `ghcr.io`, sem compilar: veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]]. Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
 
-## Pré-requisitos
+## Com Docker: o repositório web-budget/docker
+
+### Pré-requisitos
+
+| Ferramenta | Versão | Observação |
+|---|---|---|
+| Git | qualquer | para clonar o `web-budget/docker` e para o script baixar o monorepo |
+| Docker | recente | ligado: a geração das classes do jOOQ sobe um PostgreSQL descartável (Testcontainers), e a imagem do client é construída com ele |
+| JDK | 25 | para o Gradle wrapper do server; definido no `toolchain` de `server/build.gradle.kts` |
+
+O Gradle não precisa ser instalado: o projeto traz o wrapper (`gradlew`, `gradlew.bat`), que baixa a versão certa na primeira execução. Sem o Git, o JDK ou o Docker ligado, o script para no começo dizendo o que falta.
+
+### Construir e subir
+
+```bash
+git clone https://github.com/web-budget/docker.git
+cd docker
+./build-from-source/build.sh
+cd build-from-source
+docker compose up -d
+```
+
+No PowerShell, troque o script por `./build-from-source/build.ps1`. O script baixa o monorepo em `build-from-source/.source/` (apagando o download anterior), constrói as imagens `webbudget/server` e `webbudget/client` e mostra o próximo passo; a aplicação sobe em <http://localhost:8080> (a porta é a do `WEB_PORT`).
+
+### Escolher o código
+
+Duas variáveis, no `.env` da pasta `build-from-source/` (copiado do `example.env`) ou no ambiente, escolhem o código que vira imagem. Todas as variáveis do compose estão em [[Variáveis de ambiente|Variaveis de ambiente]].
+
+| Variável | Padrão | O que faz |
+|---|---|---|
+| `WEBBUDGET_REF` | `main` | branch ou tag do monorepo a baixar (por exemplo `v4.0.0-rc1`); o nome também aparece no menu lateral da aplicação |
+| `WEBBUDGET_SOURCE` | vazia | caminho de um clone local do monorepo; quando informado, nada é baixado e o código entra como está, com as mudanças locais |
+
+Por exemplo, para uma tag sem imagem publicada:
+
+```bash
+WEBBUDGET_REF=v4.0.0-rc1 ./build-from-source/build.sh
+```
+
+E para o clone local em `~/monorepo`:
+
+```bash
+WEBBUDGET_SOURCE=~/monorepo ./build-from-source/build.sh
+```
+
+## Sem Docker: passo a passo manual
+
+As seções abaixo compilam e rodam as duas partes à mão, sem imagens e sem os scripts do `web-budget/docker`: o JAR do server e o `dist/` do client.
+
+### Pré-requisitos
 
 | Ferramenta | Versão | Observação |
 |---|---|---|
 | Git | qualquer | para clonar o repositório |
 | JDK | 25 | definido no `toolchain` de `server/build.gradle.kts` |
-| Docker | recente | **também para compilar**: a geração das classes do jOOQ sobe um PostgreSQL descartável (Testcontainers), e a imagem do client é construída com ele |
-| Node | 24.15 ou mais novo | campo `engines` de `client/package.json`; só para o passo a passo sem Docker |
-| pnpm | 12.21.0 | campo `packageManager` de `client/package.json`; só para o passo a passo sem Docker |
+| Docker | recente | **também para compilar o server**: a geração das classes do jOOQ sobe um PostgreSQL descartável (Testcontainers) |
+| Node | 24.15 ou mais novo | campo `engines` de `client/package.json` |
+| pnpm | 12.21.0 | campo `packageManager` de `client/package.json` |
 
-O Gradle não precisa ser instalado: o projeto traz o wrapper (`gradlew`, `gradlew.bat`), que baixa a versão certa na primeira execução.
-
-## Baixar o código
+### Baixar o código
 
 ```bash
 git clone https://github.com/web-budget/monorepo.git
@@ -22,14 +69,6 @@ cd monorepo
 ```
 
 Para uma versão específica, troque para a tag ou o commit desejado antes de compilar (`git checkout v4.0.0-rc1`). Sem trocar, o `main` traz o trabalho mais recente.
-
-## Com Docker: `build-from-source/`
-
-O caminho com Docker fica na pasta [`build-from-source/`](https://github.com/web-budget/docker/tree/main/build-from-source) do repositório [web-budget/docker](https://github.com/web-budget/docker): os scripts constroem as imagens a partir do monorepo e um compose sobe o webBudget com elas. O passo a passo está no README dessa pasta.
-
-## Sem Docker: passo a passo manual
-
-As seções abaixo compilam e rodam as duas partes à mão, sem imagens.
 
 ### 1. Compilar o server
 
