@@ -15,8 +15,8 @@ Como as pessoas entram, o que alcançam e o que protege o login. Os valores que 
 
 A autenticação é por **sessão no servidor**, guardada na memória do Tomcat: reiniciar o server derruba todas as sessões. Não há JWT nem CORS.
 
-- O cookie é o `JSESSIONID`, com `HttpOnly`, `SameSite=Lax` e timeout de 30 minutos. O `Secure` é posto quando a requisição chega por https. O id da sessão é trocado a cada login.
-- O client também encerra a sessão depois de 30 minutos sem resposta do server, e o usuário volta à página em que estava ao entrar de novo.
+- O cookie é o `JSESSIONID`, com `HttpOnly`, `SameSite=Lax` e timeout de 60 minutos. O `Secure` é posto quando a requisição chega por https. O id da sessão é trocado a cada login.
+- O client também encerra a sessão depois de 60 minutos sem resposta do server, e o usuário volta à página em que estava ao entrar de novo.
 - **A role é conferida no banco a cada chamada.** A sessão guarda só uma foto do login; toda rota de negócio relê o usuário e suas roles. Uma conta bloqueada, removida, desativada ou com a senha trocada perde a sessão na próxima requisição (`401 session-revoked`), e uma role removida deixa de valer na hora.
 - **CSRF ligado.** Toda requisição que não é leitura precisa do header `X-XSRF-TOKEN` igual ao cookie `XSRF-TOKEN`, até as anônimas (como o login). Sem ele a resposta é `403`. O client faz isso sozinho.
 - Senha errada e e-mail desconhecido respondem o mesmo `401`, com o mesmo custo de tempo.

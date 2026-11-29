@@ -109,7 +109,7 @@ As permissões são **por área**, uma role para cada: `DASHBOARDS`, `FINANCIAL`
 - **Recuperação de senha** por e-mail.
 - **Verificação em dois fatores (TOTP)** com aplicativo autenticador, obrigatória por padrão, e **dispositivos confiáveis** que dispensam o código por 30 dias.
 - **Login com Google**, opcional e desligado por padrão ([[Login com Google]]).
-- **Logout por inatividade** depois de 30 minutos.
+- **Logout por inatividade** depois de 60 minutos.
 - **Minha conta**, no menu do usuário, com as abas Perfil, Preferências, Notificações, Senha e Segurança: cada pessoa troca o próprio nome, o idioma e a senha (que encerra as outras sessões), liga ou desliga os avisos de vencimento e vê e revoga os dispositivos confiáveis.
 - Ao abrir o sistema, a sessão é restaurada com uma tela de carregamento; se o server não responde, aparece uma tela de erro com "Tentar de novo", em vez de mandar para o login.
 
