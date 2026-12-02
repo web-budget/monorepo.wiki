@@ -10,7 +10,7 @@ Se esta página e esses arquivos divergirem, os arquivos valem. A documentação
 
 ## Idioma
 
-Conversa, issues, PRs e os arquivos `CLAUDE.md` são em **português**. **Código, identificadores e mensagens de commit são em inglês.**
+Conversa, issues, PRs, mensagens de commit e os arquivos `CLAUDE.md` são em **português**. **Só o código e os identificadores são em inglês.**
 
 ## Toda mudança começa numa issue
 
@@ -32,7 +32,9 @@ Um PR implementa exatamente uma issue e traz `Closes #N`, o **mesmo milestone** 
 
 ## Branches e commits
 
-Branches se chamam `feature/<N>-<slug>` ou `fix/<N>-<slug>` e começam pelo número da issue. Manutenção e documentação usam `fix/`. As mensagens de commit, em inglês, referenciam a issue com `Refs #N`.
+Branches se chamam `feature/<N>-<slug>` ou `fix/<N>-<slug>` e começam pelo número da issue. Manutenção e documentação usam `fix/`.
+
+As mensagens de commit são em português, no formato `<tipo>(<camada>): <resumo>`, por exemplo `feat(client): adiciona o filtro de período`, e referenciam a issue com `Refs #N`. Um commit toca uma camada só (`server`, `client`, `infra` ou `docs`); a exceção é o merge da `main` na branch da tarefa, `chore(merge): mescla a main na feature/<N>-<slug>`.
 
 ## Código
 

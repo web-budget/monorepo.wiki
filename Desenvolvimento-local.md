@@ -36,7 +36,7 @@ Outros comandos úteis:
 ```bash
 ./gradlew build            # gera o jOOQ, compila, roda os testes e o koverVerify
 ./gradlew test             # todos os testes
-./gradlew test --tests "br.com.webbudget.server.ServerApplicationTests"   # uma classe só
+./gradlew test --tests "*WalletEntryControllerTest"   # uma classe só
 ./gradlew koverHtmlReport  # relatório em build/reports/kover/html/index.html
 ./gradlew koverVerify      # falha se a cobertura cair abaixo dos pisos
 ./gradlew jooqCodegen      # só gera as classes do jOOQ
