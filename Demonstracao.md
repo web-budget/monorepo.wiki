@@ -2,7 +2,7 @@
 
 A demonstração pública roda a última versão lançada em **https://demo.webbudget.com.br**, com dados de exemplo, para experimentar o webBudget sem instalar nada.
 
-> **Tudo o que você cria na demonstração é visto pelos outros visitantes** até o próximo reset. Não digite dados reais.
+> **Tudo o que você cria na demonstração é visto pelos outros visitantes**. Não digite dados reais.
 
 ## Entrar
 
@@ -24,11 +24,9 @@ A demonstração liga o modo demonstração do server (`DEMO_MODE_ENABLED`, pelo
 | Recuperação de senha da conta do administrador | Recusada. |
 | Todo o resto | Livre: cadastros, financeiro, importações (inclusive o upload de OFX) e os painéis. |
 
-## Os dados e o reset
+## Os dados
 
-A cada 3 dias, às 03:00 de São Paulo, a base volta ao estado inicial: tudo o que os visitantes criaram é apagado, a conta do administrador volta ao que era, e os dados de exemplo são carregados de novo.
-
-Os dados de exemplo são gerados a partir do mês corrente no momento do reset, então nunca ficam velhos: há seis períodos mensais anteriores já fechados, o período atual e o seguinte, abertos, com carteiras, cartões e faturas, recorrências, parcelamentos, transferências, cofrinhos, conciliações e importações. Todo valor é inventado. O gerador e o reset estão em [[Sample data]].
+Os dados de exemplo acompanham o mês corrente: há seis períodos mensais anteriores já fechados, o período atual e o seguinte, abertos, com carteiras, cartões e faturas, recorrências, parcelamentos, transferências, cofrinhos, conciliações e importações. Todo valor é inventado. O gerador está em [[Sample data]].
 
 ## Atualização
 
