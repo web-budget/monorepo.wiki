@@ -3,15 +3,17 @@
 O webBudget é um sistema livre e de código aberto para controle de finanças pessoais: carteiras, cartões, centros de custo, classificações, períodos financeiros e os movimentos do dia a dia, com usuários e permissões por área. A interface está em português do Brasil e em inglês.
 
 - **Site:** https://webbudget.com.br/
+- **Demonstração:** https://demo.webbudget.com.br (veja [[Demonstração|Demonstracao]])
 - **Código e issues:** https://github.com/web-budget/monorepo
 - **Versão 3:** continua no repositório https://github.com/arthurgregorio/web-budget
 
-> A versão 4 sai em release candidates (`v4.0.0-rc1`, `v4.0.0-rc2`...) até o `v4.0.0`. Cada versão é uma release do GitHub, com imagens Docker no `ghcr.io`. Veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]].
+Cada versão é uma release do GitHub, com imagens Docker no `ghcr.io`. Veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]].
 
 ## Onde encontrar cada coisa
 
 **Começando**
 - [[Visão geral e funcionalidades|Visao geral e funcionalidades]]: o que o sistema faz hoje.
+- [[Demonstração|Demonstracao]]: experimentar sem instalar.
 
 **Tecnologia e desenho** (como o projeto é construído e por quê)
 - [[Arquitetura]]

@@ -1,6 +1,6 @@
 # Compilar a partir do código-fonte
 
-Para rodar código que ainda não saiu numa release, ou uma versão própria com as suas alterações, compile o [monorepo](https://github.com/web-budget/monorepo). O caminho mais curto é o repositório [web-budget/docker](https://github.com/web-budget/docker): os scripts de `build-from-source/` baixam o monorepo, constroem as duas imagens localmente e um compose sobe o webBudget com elas. Para instalar uma versão **publicada** (`v4.0.0-rc1` em diante), use as imagens do `ghcr.io`, sem compilar: veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]]. Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
+Para rodar código que ainda não saiu numa release, ou uma versão própria com as suas alterações, compile o [monorepo](https://github.com/web-budget/monorepo). O caminho mais curto é o repositório [web-budget/docker](https://github.com/web-budget/docker): os scripts de `build-from-source/` baixam o monorepo, constroem as duas imagens localmente e um compose sobe o webBudget com elas. Para instalar uma versão **publicada** (`v4.0.0` em diante), use as imagens do `ghcr.io`, sem compilar: veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]]. Para mexer no código em vez de só rodá-lo, veja [[Desenvolvimento local]].
 
 ## Com Docker: o repositório web-budget/docker
 
@@ -32,13 +32,13 @@ Duas variáveis, no `.env` da pasta `build-from-source/` (copiado do `example.en
 
 | Variável | Padrão | O que faz |
 |---|---|---|
-| `WEBBUDGET_REF` | `main` | branch ou tag do monorepo a baixar (por exemplo `v4.0.0-rc1`); o nome também aparece no menu lateral da aplicação |
+| `WEBBUDGET_REF` | `main` | branch ou tag do monorepo a baixar (por exemplo `v4.0.0`); o nome também aparece no menu lateral da aplicação |
 | `WEBBUDGET_SOURCE` | vazia | caminho de um clone local do monorepo; quando informado, nada é baixado e o código entra como está, com as mudanças locais |
 
-Por exemplo, para uma tag sem imagem publicada:
+Por exemplo, para compilar uma tag:
 
 ```bash
-WEBBUDGET_REF=v4.0.0-rc1 ./build-from-source/build.sh
+WEBBUDGET_REF=v4.0.0 ./build-from-source/build.sh
 ```
 
 E para o clone local em `~/monorepo`:
@@ -68,7 +68,7 @@ git clone https://github.com/web-budget/monorepo.git
 cd monorepo
 ```
 
-Para uma versão específica, troque para a tag ou o commit desejado antes de compilar (`git checkout v4.0.0-rc1`). Sem trocar, o `main` traz o trabalho mais recente.
+Para uma versão específica, troque para a tag ou o commit desejado antes de compilar (`git checkout v4.0.0`). Sem trocar, o `main` traz o trabalho mais recente.
 
 ### 1. Compilar o server
 
@@ -96,7 +96,7 @@ pnpm build
 O `pnpm build` confere os tipos (`vue-tsc`) e gera os arquivos estáticos em `client/dist/`. Para que a versão apareça na interface, informe-a na compilação, como faz o workflow de release:
 
 ```bash
-VITE_APP_VERSION=v4.0.0-rc1 pnpm build
+VITE_APP_VERSION=v4.0.0 pnpm build
 ```
 
 Sem a variável, a interface mostra `dev`.

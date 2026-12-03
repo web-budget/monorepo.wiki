@@ -11,6 +11,7 @@ O server lê a configuração de variáveis de ambiente, com os padrões de `ser
 | `SPRING_PROFILES_ACTIVE` | nenhum (o `bootRun` usa `dev`) | perfil ativo, veja [[Perfis do Spring]] |
 | `REMOTE_IP_HEADER` | `X-Real-IP` | cabeçalho com o endereço real do cliente; só vale no perfil `prod` |
 | `SCHEDULING_ENABLED` | `true` | liga as tarefas agendadas, como os avisos de vencimento por e-mail |
+| `DEMO_MODE_ENABLED` | `false` | liga o modo demonstração, com as travas da [[demonstração|Demonstracao]]; o perfil `railway` já o liga |
 
 ## Banco de dados
 
@@ -58,7 +59,7 @@ Uma chave que não está em base64, ou que não tem 32 bytes, impede o server de
 | `REGISTRATION_LIMIT_MAX_ATTEMPTS` | `10` | tentativas de cadastro por endereço |
 | `REGISTRATION_LIMIT_BASE_DURATION` | `15m` | duração do primeiro bloqueio de cadastro |
 | `REGISTRATION_LIMIT_FAILURE_WINDOW` | `1h` | janela das tentativas de cadastro |
-| `CLIENT_IP_TRUSTED_PROXY_COUNT` | `0` | quantos proxies confiáveis estão na frente do server |
+| `CLIENT_IP_TRUSTED_PROXY_COUNT` | `0` | quantos proxies confiáveis estão na frente do server (no perfil `railway` o padrão é `2`) |
 
 Cada bloqueio repetido dobra a duração. Veja [[Modelo de segurança|Modelo de seguranca]].
 
@@ -87,7 +88,7 @@ As variáveis abaixo são do `compose.yaml`, do `build-from-source/` e do `.env`
 
 | Variável | Padrão | O que faz |
 |---|---|---|
-| `WEBBUDGET_VERSION` | `latest` | tag das imagens `ghcr.io/web-budget/server` e `ghcr.io/web-budget/client`; a `latest` só existe a partir do `v4.0.0` (veja [[Lançamentos|Lancamentos]]) |
+| `WEBBUDGET_VERSION` | `latest` | tag das imagens `ghcr.io/web-budget/server` e `ghcr.io/web-budget/client`; a `latest` aponta para a última versão lançada (veja [[Lançamentos|Lancamentos]]) |
 | `WEB_PORT` | `8080` | porta da aplicação no host (nginx do client) |
 | `WEBBUDGET_REF` | `main` | branch ou tag do monorepo que o `build.sh` e o `build.ps1` baixam, só no `build-from-source/`; o nome também vira a versão mostrada no menu lateral ([[Compilar a partir do código-fonte|Compilar do codigo fonte]]) |
 | `WEBBUDGET_SOURCE` | vazia | caminho de um clone local do monorepo, só no `build-from-source/`; quando informado, o build usa esse código como está e não baixa nada |

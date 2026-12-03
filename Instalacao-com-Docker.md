@@ -24,7 +24,7 @@ cd webbudget
 cp example.env .env
 ```
 
-2. Informe a versão no `.env`: `WEBBUDGET_VERSION=v4.0.0-rc1`, ou a tag da release que quiser. A tag `latest` só existe a partir do `v4.0.0`, porque os RCs são publicados como prerelease e não a movem (veja [[Lançamentos|Lancamentos]]). Sem a variável, o compose pede a `latest`, que até lá não existe.
+2. Informe a versão no `.env`: `WEBBUDGET_VERSION=v4.0.0`, ou a tag da release que quiser. Sem a variável, o compose usa a `latest`, que aponta para a última versão lançada; fixar a tag deixa a atualização sob o seu controle, com backup antes (veja [[Lançamentos|Lancamentos]]).
 3. Gere a `MAIL_ENCRYPTION_KEY` e ajuste o fuso e o endereço público (as seções abaixo).
 4. Suba tudo:
 

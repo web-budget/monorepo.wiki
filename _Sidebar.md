@@ -2,6 +2,7 @@
 
 **Começando**
 - [[Visão geral e funcionalidades|Visao geral e funcionalidades]]
+- [[Demonstração|Demonstracao]]
 
 **Tecnologia e desenho**
 - [[Arquitetura]]

@@ -6,6 +6,7 @@ Além do `application.yaml`, que vale para todos, há um arquivo de configuraç�
 |---|---|---|
 | `dev` | `application-dev.yaml` | log `debug` para `br.com.webbudget` e `web-budget.security.totp.required: false`, então o login não pede TOTP. |
 | `prod` | `application-prod.yaml` | `server.forward-headers-strategy: native` e `server.tomcat.remoteip.remote-ip-header` (`REMOTE_IP_HEADER`, padrão `X-Real-IP`), para o Tomcat enxergar o https e o endereço real atrás de um proxy. O TOTP continua obrigatório. |
+| `railway` | `application-railway.yaml` | Usado junto com o `prod` na demo do Railway (`SPRING_PROFILES_ACTIVE=prod,railway`; o `railway` vem depois e sobrepõe o `prod`). Liga o modo demonstração (`web-budget.demo-mode.enabled`), desliga o TOTP obrigatório, escuta em IPv6 (`server.address: '::'`, a rede privada do Railway é IPv6), ajusta o Hikari para o Postgres do Railway e lê o endereço do visitante pelo `X-Forwarded-For`. |
 | `test` | `src/test/resources/application-test.yaml` | Limites de tentativa em 1000, `totp.required: false` e log `debug`. Só os testes o ativam. |
 
 ## Como o perfil é escolhido
@@ -24,4 +25,6 @@ SPRING_PROFILES_ACTIVE=prod ./gradlew bootRun
 
 Use o `prod` atrás de um servidor web que termina o HTTPS e repassa o endereço do cliente. Ele faz o Tomcat marcar o cookie de sessão como `Secure` e usar o endereço real nos limites de tentativa. Com `REMOTE_IP_HEADER`, aponte para o cabeçalho que o seu proxy preenche com o endereço do cliente. Se o proxy só acrescenta ao `X-Forwarded-For`, aponte `REMOTE_IP_HEADER` para um cabeçalho que ele não envia e use `CLIENT_IP_TRUSTED_PROXY_COUNT` com o número de proxies, e nunca os dois mecanismos juntos para a mesma cadeia ([[Modelo de segurança|Modelo de seguranca]]). O Tomcat só confia em proxies de rede privada por padrão.
 
-Não existe perfil de implantação hospedada: o webBudget ainda não tem ambiente de deploy.
+## Quando usar o `railway`
+
+Só na [[demonstração|Demonstracao]] hospedada no Railway, sempre junto com o `prod`. O server fica atrás do proxy de borda do Railway e do nginx do client, que repassa o `X-Forwarded-For` com o endereço do visitante seguido do da borda. O perfil tira o Tomcat dessa cadeia (`server.tomcat.remoteip.remote-ip-header` aponta para um cabeçalho que ninguém envia) e conta os dois proxies, o nginx e a borda, em `CLIENT_IP_TRUSTED_PROXY_COUNT` (padrão `2` neste perfil), então o limite de tentativas vale por visitante e um endereço que o visitante ponha no início do `X-Forwarded-For` não o troca. Se o Railway mudar o número de saltos, ajuste a variável.

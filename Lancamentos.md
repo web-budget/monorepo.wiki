@@ -4,20 +4,20 @@ Como as versões do webBudget são nomeadas e quando saem.
 
 ## Versões
 
-A versão atual é a **v4**. Cada versão corresponde a um [milestone](https://github.com/web-budget/monorepo/milestones) do repositório. As versões `alpha` seguiram o formato `v4.0.0-alphaN` e o `v4.0.0-alpha3` foi a última. A partir do `v4.0.0-rc1` o formato é `v4.0.0-rcN` (`v4.0.0-rc1`, `v4.0.0-rc2`...) e, no fim, o `v4.0.0`. Toda issue entra num milestone, exceto spikes e itens de backlog, que ganham o milestone quando são agendados. O andamento fica no [Project do webBudget](https://github.com/orgs/web-budget/projects/7).
+A versão atual é a **v4**, lançada no `v4.0.0`. Cada versão corresponde a um [milestone](https://github.com/web-budget/monorepo/milestones) do repositório e segue o formato `vX.Y.Z`. Antes do lançamento, a v4 passou por alphas (`v4.0.0-alphaN`) e por release candidates (`v4.0.0-rcN`). Toda issue entra num milestone, exceto spikes e itens de backlog, que ganham o milestone quando são agendados. O andamento fica no [Project do webBudget](https://github.com/orgs/web-budget/projects/7).
 
 A v3 continua no repositório [arthurgregorio/web-budget](https://github.com/arthurgregorio/web-budget), separada deste.
 
-## Do RC à release
+## Releases e pré-lançamentos
 
-Os milestones `alpha` só organizaram o trabalho: não geraram tag, release nem imagem. A partir do `v4.0.0-rc1`, **cada milestone fechado gera uma tag e uma release do GitHub com o nome do milestone**:
+**Cada milestone fechado gera uma tag e uma release do GitHub com o nome do milestone.** Uma versão nova pode passar antes por pré-lançamentos (`vX.Y.Z-rcN`), para teste, em que recursos ainda podem mudar:
 
-| Versão | Release | `latest` |
-|---|---|---|
-| `v4.0.0-rc1`, `v4.0.0-rc2`... | publicada como **prerelease** | não é movida |
-| `v4.0.0` | release normal | passa a apontar para ela |
+| Versão | Release | `latest` | [[Demonstração|Demonstracao]] |
+|---|---|---|---|
+| `vX.Y.Z` | release normal | passa a apontar para ela | é atualizada |
+| `vX.Y.Z-rcN` | publicada como **prerelease** | não é movida | não muda |
 
-Por isso a tag `latest` das imagens só existe a partir do `v4.0.0`. Quem instala um RC informa a tag dele no `.env` (`WEBBUDGET_VERSION=v4.0.0-rc1`): veja [[Instalação com Docker|Instalacao com Docker]].
+Quem quer a última versão lançada usa a `latest`; quem quer escolher quando atualizar fixa a tag no `.env` (`WEBBUDGET_VERSION=v4.0.0`) e faz um backup antes de trocá-la: veja [[Instalação com Docker|Instalacao com Docker]]. Os milestones `alpha` da v4 só organizaram o trabalho e não geraram tag, release nem imagem.
 
 ## As imagens
 
@@ -26,7 +26,7 @@ Publicar uma release dispara o workflow **Release** (veja [[Pipeline de CI]]), q
 - `ghcr.io/web-budget/server`
 - `ghcr.io/web-budget/client`
 
-Cada uma recebe a tag da release (`v4.0.0-rc1`) e, fora de prerelease, a `latest`. O número do `server/build.gradle.kts` (`0.0.1-SNAPSHOT`) e o do `client/package.json` (`0.0.0`) **não acompanham o milestone**: quem mostra a versão na interface é o `VITE_APP_VERSION`, que o workflow informa na construção do client com a tag da release. Sem ele (numa compilação local), o menu lateral mostra `dev`.
+Cada uma recebe a tag da release (`v4.0.0`) e, fora de prerelease, a `latest`. Uma release normal também redeploya a [[demonstração|Demonstracao]] pelo workflow **Deploy to Railway**. O número do `server/build.gradle.kts` (`0.0.1-SNAPSHOT`) e o do `client/package.json` (`0.0.0`) **não acompanham o milestone**: quem mostra a versão na interface é o `VITE_APP_VERSION`, que o workflow informa na construção do client com a tag da release. Sem ele (numa compilação local), o menu lateral mostra `dev`.
 
 Para rodar código que ainda não saiu numa release, veja [[Compilar a partir do código-fonte|Compilar do codigo fonte]].
 
