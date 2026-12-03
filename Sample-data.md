@@ -89,4 +89,4 @@ psql "postgresql://sa_webbudget:sa_webbudget@localhost:5433/webbudget" -v ON_ERR
 
 **Atenção:** o reset apaga **tudo** o que há em `financial` e `registration` e todo usuário que não seja `admin@webbudget.com.br`. Não rode contra uma base com dados que você quer manter.
 
-Na demonstração do Railway, o mesmo script roda sozinho a cada 48 horas (03:00 em São Paulo) por um serviço de cron construído do `railway.json` da raiz e do `sample-data/Dockerfile.reset`, uma imagem `postgres:18-alpine` que só executa o `psql` com a variável `DATABASE_URL`. Criar esse serviço no Railway é um passo manual do deploy da demonstração.
+Na demonstração do Railway, o mesmo script roda sozinho a cada 48 horas (03:00 em São Paulo) por um serviço de cron do repositório [web-budget/railway-demo](https://github.com/web-budget/railway-demo). A cada execução, ele baixa os três scripts de `sample-data/` da release mais recente do monorepo, então o reset sempre corresponde à versão que a demonstração roda, e executa o `psql` com a variável `DATABASE_URL`. O serviço e o cron são configurados à mão no Railway, como descrito no README daquele repositório.
