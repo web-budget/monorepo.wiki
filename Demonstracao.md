@@ -26,7 +26,7 @@ A demonstração liga o modo demonstração do server (`DEMO_MODE_ENABLED`, pelo
 
 ## Os dados e o reset
 
-A cada 48 horas, às 03:00 de São Paulo, a base volta ao estado inicial: tudo o que os visitantes criaram é apagado, a conta do administrador volta ao que era, e os dados de exemplo são carregados de novo.
+A cada 3 dias, às 03:00 de São Paulo, a base volta ao estado inicial: tudo o que os visitantes criaram é apagado, a conta do administrador volta ao que era, e os dados de exemplo são carregados de novo.
 
 Os dados de exemplo são gerados a partir do mês corrente no momento do reset, então nunca ficam velhos: há seis períodos mensais anteriores já fechados, o período atual e o seguinte, abertos, com carteiras, cartões e faturas, recorrências, parcelamentos, transferências, cofrinhos, conciliações e importações. Todo valor é inventado. O gerador e o reset estão em [[Sample data]].
 
