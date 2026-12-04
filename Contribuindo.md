@@ -1,48 +1,47 @@
 # Contribuindo
 
-Esta página é um resumo. As regras que valem estão no repositório:
+Toda melhoria e toda correção chegam por pull request ligado a uma issue. Issues, PRs e mensagens de commit são em **português**; o código e os identificadores, em inglês.
 
-- [`CLAUDE.md`](https://github.com/web-budget/monorepo/blob/main/CLAUDE.md): issues, branches, pull requests, idioma e comentários, para o repositório inteiro;
-- [`server/CLAUDE.md`](https://github.com/web-budget/monorepo/blob/main/server/CLAUDE.md): comandos, convenções de Kotlin, migrations e arquitetura do server;
-- [`client/CLAUDE.md`](https://github.com/web-budget/monorepo/blob/main/client/CLAUDE.md): comandos, testes, estilos e arquitetura do client.
+## 1. Abra uma issue
 
-Se esta página e esses arquivos divergirem, os arquivos valem. A documentação para pessoas, como esta, fica na wiki, e não em arquivos `.md` do repositório.
+Antes de escrever código, abra uma [issue](https://github.com/web-budget/monorepo/issues) (ou comente numa existente) dizendo o problema ou a melhoria e o que você pretende mudar. É ali que a proposta é discutida e aceita. Os mantenedores colocam as issues aceitas num [milestone](https://github.com/web-budget/monorepo/milestones), que é a versão em que a mudança vai sair.
 
-## Idioma
+## 2. Crie a branch
 
-Conversa, issues, PRs, mensagens de commit e os arquivos `CLAUDE.md` são em **português**. **Só o código e os identificadores são em inglês.**
+Faça um fork e crie a branch a partir da `main`, com o tipo e o número da issue:
 
-## Toda mudança começa numa issue
+- `feature/<N>-<descricao>` para funcionalidades;
+- `fix/<N>-<descricao>` para correções, manutenção e documentação.
 
-Nenhum trabalho acontece sem uma [issue](https://github.com/web-budget/monorepo/issues), nem um erro de digitação. O corpo da issue é a especificação, e o que se aprende depois entra como comentário. Planos e specs de design nunca são commitados como arquivos.
+Por exemplo, `feature/123-filtro-por-carteira`.
 
-O trabalho tem três níveis, e o **tipo** da issue diz o nível:
+## 3. Faça os commits
 
-- **Épico** (`Epic`): o objetivo e a sequência das tarefas. Não tem branch nem PR.
-- **Tarefa** (`Task`): agrupa o server e o client de uma entrega, sob um épico. Tem uma branch de longa duração, `feature/<N>-<slug>`, onde as subtarefas se integram.
-- **Subtarefa** (`Feature`, `Maintenance` ou `Bug`): um pedaço de uma camada só (server, client ou infra e docs), com o próprio PR **contra a branch da tarefa**, nunca contra a `main`.
+Mensagens no formato `<tipo>(<camada>): <resumo>`, no imperativo, com `Refs #<N>` no corpo:
 
-As ligações entre as issues usam os recursos nativos do GitHub (sub-issues e "bloqueada por"), e uma dependência entre tarefas aponta para a tarefa, nunca para uma subtarefa dela. Toda issue nasce com tipo, milestone (exceto spikes e itens de backlog), assignee e um item no [Project do webBudget](https://github.com/orgs/web-budget/projects/7), com Status, Size, Camada e Prioridade preenchidos. Uma tarefa que ainda não tem as regras decididas ganha o label `spec required` e só ganha subtarefas depois de a especificação ser decidida e escrita no corpo. Trabalho com telas novas ganha o label `design required` e passa por uma rodada de design antes do código. Com os dois labels, a ordem é especificação, design e subtarefas.
+```
+feat(client): adiciona o filtro por carteira no extrato
 
-O corpo de uma subtarefa segue o modelo Motivação, Dependências (opcional), Design, Fora de escopo e Critérios de aceite, detalhado o bastante para alguém implementar só por ele. Bugs e manutenção pequena usam Problema, Correção e, se preciso, Por quê.
+Refs #123
+```
 
-## Uma issue, um pull request
+Os tipos são `feat`, `fix`, `refactor`, `test`, `docs` e `chore`; a camada é `server`, `client`, `infra` ou `docs`. Um commit toca uma camada só.
 
-Um PR implementa exatamente uma issue e traz `Closes #N`, o **mesmo milestone** da issue e o assignee. Server, client e docs ou infra não dividem PR. Como o GitHub só honra o `Closes` quando o PR mira a branch padrão, o PR de uma subtarefa é vinculado à issue com uma chamada explícita do `gh`. Os PRs das subtarefas formam uma [stack nativa do GitHub](https://docs.github.com/en/pull-requests/how-tos/stacked-pull-requests) (extensão `gh stack`) cuja base é a branch da tarefa, nunca a `main`. O merge do PR do topo leva todos os de baixo. O PR da tarefa para a `main` fecha a tarefa e todas as suas subtarefas, e só é aberto quando o responsável pelo projeto o pede, depois de validar o trabalho na branch da tarefa.
+## 4. Abra o pull request
 
-## Branches e commits
+- Contra a `main`, com `Closes #<N>` na descrição.
+- Uma issue por PR, e uma camada por PR: uma mudança no server e no client vira duas issues, com um PR cada.
+- O CI precisa passar: testes, lint, tipos e os pisos de cobertura ([[Desenvolvimento local]]).
 
-Branches se chamam `feature/<N>-<slug>` ou `fix/<N>-<slug>` e começam pelo número da issue. Manutenção e documentação usam `fix/`.
+## Convenções de código
 
-As mensagens de commit são em português, no formato `<tipo>(<camada>): <resumo>`, por exemplo `feat(client): adiciona o filtro de período`, e referenciam a issue com `Refs #N`. Um commit toca uma camada só (`server`, `client`, `infra` ou `docs`); a exceção é o merge da `main` na branch da tarefa, `chore(merge): mescla a main na feature/<N>-<slug>`.
+As regras completas estão nos arquivos [`CLAUDE.md`](https://github.com/web-budget/monorepo/blob/main/CLAUDE.md), [`server/CLAUDE.md`](https://github.com/web-budget/monorepo/blob/main/server/CLAUDE.md) e [`client/CLAUDE.md`](https://github.com/web-budget/monorepo/blob/main/client/CLAUDE.md). As principais:
 
-## Código
+- Sem comentários no código: um nome melhor ou uma função a mais, no lugar.
+- Sem nomes abreviados (`wallet`, não `w`).
+- Toda regra de negócio do server é um validador.
+- Todo texto do client passa pelo i18n, com a mesma chave em português e inglês.
 
-- **Sem comentários.** Se o código precisa de um comentário para ser entendido, renomeie ou reestruture. A única exceção é um porquê não óbvio que o código não consegue expressar, como o contorno de um bug de uma dependência.
-- **Sem nomes abreviados**, nos dois lados: `wallet`, não `w`; `quantity`, não `qty`.
-- **Server:** convenções oficiais do Kotlin, controllers devolvem `ResponseEntity<T>`, toda mudança de schema é um **changelog novo** do Liquibase (nunca se edita um já integrado), regras de negócio são validadores e os pisos de cobertura só sobem.
-- **Client:** Composition API com `<script setup>` e TypeScript, testes `*.test.ts` ao lado do código, textos sempre pelo i18n (a mesma chave nos dois idiomas), cores pelos tokens do tema e o Prettier só nos arquivos que você tocou.
+## Versões
 
-## Antes de abrir um PR
-
-Rode as verificações da camada que mudou ([[Desenvolvimento local]]); o CI roda as mesmas ([[Pipeline de CI]]). Atualize o `CLAUDE.md` da camada quando o PR mudar algo descrito nele.
+O projeto usa [versionamento semântico](https://semver.org/lang/pt-BR/) (`vX.Y.Z`). Cada milestone fechado vira uma tag e uma [release](https://github.com/web-budget/monorepo/releases), com as imagens Docker publicadas no `ghcr.io`. Uma versão pode ter antes pré-lançamentos (`vX.Y.Z-rcN`), que não movem a tag `latest`.

@@ -1,47 +1,23 @@
 # webBudget
 
-O webBudget é um sistema livre e de código aberto para controle de finanças pessoais: carteiras, cartões, centros de custo, classificações, períodos financeiros e os movimentos do dia a dia, com usuários e permissões por área. A interface está em português do Brasil e em inglês.
+Sistema livre e de código aberto para controle de finanças pessoais, em português do Brasil e inglês. Esta wiki é para quem quer subir a própria instância, mexer no código ou propor uma melhoria.
 
-- **Site:** https://webbudget.com.br/
-- **Demonstração:** https://demo.webbudget.com.br (veja [[Demonstração|Demonstracao]])
-- **Código e issues:** https://github.com/web-budget/monorepo
-- **Versão 3:** continua no repositório https://github.com/arthurgregorio/web-budget
+**Conhecer**
+- [[Visão geral|Visao geral]]: o que o sistema faz e as regras que não são óbvias na tela.
+- [[Arquitetura]]: como funciona, tecnologias e organização do repositório.
 
-Cada versão é uma release do GitHub, com imagens Docker no `ghcr.io`. Veja [[Instalação com Docker|Instalacao com Docker]] e [[Lançamentos|Lancamentos]].
+**Instalar**
+- [[Instalação com Docker|Instalacao com Docker]]: num computador ou servidor próprio.
+- [[Instalação no Railway|Instalacao no Railway]]: numa nuvem gerenciada.
+- [[Compilar a partir do código-fonte|Compilar do codigo fonte]]: uma versão ainda não publicada, ou a sua.
+- [[Primeiro acesso]]: administrador, segundo fator, e-mail e cadastro inicial.
 
-## Onde encontrar cada coisa
-
-**Começando**
-- [[Visão geral e funcionalidades|Visao geral e funcionalidades]]: o que o sistema faz hoje.
-- [[Demonstração|Demonstracao]]: experimentar sem instalar.
-
-**Tecnologia e desenho** (como o projeto é construído e por quê)
-- [[Arquitetura]]
-- [[Stack do server]]
-- [[Stack do client]]
+**Configurar**
+- [[Variáveis de ambiente|Variaveis de ambiente]]
+- [[E-mail]]
+- [[Login com Google]]
 - [[Modelo de segurança|Modelo de seguranca]]
 
-**Compilar e rodar**
-- [[Instalação com Docker|Instalacao com Docker]]: instalar uma versão publicada, com as imagens do `ghcr.io`.
-- [[Compilar a partir do código-fonte|Compilar do codigo fonte]]: rodar a `main` ainda não lançada.
-- [[Desenvolvimento local]]: mexer no código.
-- [[Sample data]]: o cadastro inicial de centros de custo e classificações.
-- [[Pipeline de CI]]: as verificações de um PR.
-
-**Configuração**
-- [[Variáveis de ambiente|Variaveis de ambiente]]
-- [[Perfis do Spring]]
-- [[Login com Google]]
-- [[E-mail]]
-
-**Projeto**
-- [[Lançamentos|Lancamentos]]: como as versões saem.
-- [[Contribuindo]]: como o trabalho é organizado.
-
-## Acompanhe o desenvolvimento
-
-Todo trabalho começa numa [issue](https://github.com/web-budget/monorepo/issues), agrupada em [milestones](https://github.com/web-budget/monorepo/milestones) e acompanhada no [Project do webBudget](https://github.com/orgs/web-budget/projects/7). Veja [[Contribuindo]] para saber como issues, branches e PRs se encaixam.
-
-## Licença
-
-O webBudget é distribuído sob a [Licença Apache 2.0](https://github.com/web-budget/monorepo/blob/main/LICENSE).
+**Desenvolver**
+- [[Desenvolvimento local]]
+- [[Contribuindo]]

@@ -1,28 +1,21 @@
 **[[Home]]**
 
-**Começando**
-- [[Visão geral e funcionalidades|Visao geral e funcionalidades]]
-- [[Demonstração|Demonstracao]]
-
-**Tecnologia e desenho**
+**Conhecer**
+- [[Visão geral|Visao geral]]
 - [[Arquitetura]]
-- [[Stack do server]]
-- [[Stack do client]]
+
+**Instalar**
+- [[Instalação com Docker|Instalacao com Docker]]
+- [[Instalação no Railway|Instalacao no Railway]]
+- [[Compilar a partir do código-fonte|Compilar do codigo fonte]]
+- [[Primeiro acesso]]
+
+**Configurar**
+- [[Variáveis de ambiente|Variaveis de ambiente]]
+- [[E-mail]]
+- [[Login com Google]]
 - [[Modelo de segurança|Modelo de seguranca]]
 
-**Compilar e rodar**
-- [[Instalação com Docker|Instalacao com Docker]]
-- [[Compilar a partir do código-fonte|Compilar do codigo fonte]]
+**Desenvolver**
 - [[Desenvolvimento local]]
-- [[Sample data]]
-- [[Pipeline de CI]]
-
-**Configuração**
-- [[Variáveis de ambiente|Variaveis de ambiente]]
-- [[Perfis do Spring]]
-- [[Login com Google]]
-- [[E-mail]]
-
-**Projeto**
-- [[Lançamentos|Lancamentos]]
 - [[Contribuindo]]

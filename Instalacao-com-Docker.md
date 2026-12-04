@@ -1,22 +1,10 @@
 # Instalação com Docker
 
-Como instalar o webBudget com as imagens publicadas no `ghcr.io`, sem compilar nada. Para rodar uma versão da `main` ainda não lançada, veja [[Compilar a partir do código-fonte|Compilar do codigo fonte]].
+Sobe o webBudget num computador ou servidor próprio com as imagens publicadas no `ghcr.io`, sem compilar nada. Precisa só do Docker com o Compose.
 
-## O que sobe
-
-O `compose.yaml` do repositório [web-budget/docker](https://github.com/web-budget/docker) sobe três containers numa rede só:
-
-| Container | Imagem | Papel |
-|---|---|---|
-| `webbudget-postgres` | `postgres:18-alpine` | banco de dados, com o volume `postgres-data`; não publica porta |
-| `webbudget-server` | `ghcr.io/web-budget/server` | a API (Spring Boot, porta 8085 só dentro da rede) |
-| `webbudget-client` | `ghcr.io/web-budget/client` | o nginx que serve a interface e encaminha `/private` para o server; é o único que publica porta (8080 por padrão) |
-
-Os pré-requisitos são o Docker com o Compose, o `compose.yaml` e o `example.env` do repositório [web-budget/docker](https://github.com/web-budget/docker).
+O repositório [web-budget/docker](https://github.com/web-budget/docker) traz o `compose.yaml`, que sobe três containers: o PostgreSQL (`webbudget-postgres`, sem porta exposta), o server (`webbudget-server`) e o client (`webbudget-client`, o nginx que serve a interface e encaminha a API; é o único que publica porta).
 
 ## Instalar
-
-1. Clone o [web-budget/docker](https://github.com/web-budget/docker) (ou baixe só o `compose.yaml` e o `example.env`) e copie o `example.env` para `.env`, na mesma pasta do `compose.yaml`:
 
 ```bash
 git clone https://github.com/web-budget/docker.git webbudget
@@ -24,83 +12,53 @@ cd webbudget
 cp example.env .env
 ```
 
-2. Informe a versão no `.env`: `WEBBUDGET_VERSION=v4.0.0`, ou a tag da release que quiser. Sem a variável, o compose usa a `latest`, que aponta para a última versão lançada; fixar a tag deixa a atualização sob o seu controle, com backup antes (veja [[Lançamentos|Lancamentos]]).
-3. Gere a `MAIL_ENCRYPTION_KEY` e ajuste o fuso e o endereço público (as seções abaixo).
-4. Suba tudo:
+No `.env`, ajuste:
+
+- `WEBBUDGET_VERSION`: a tag de uma [release](https://github.com/web-budget/monorepo/releases), como `v4.0.0`. Com `latest`, o próximo `pull` traz a versão nova sem você escolher; fixar a tag deixa a atualização sob o seu controle.
+- `MAIL_ENCRYPTION_KEY`: a chave da senha do SMTP ([[E-mail]]).
+- `TZ`: o seu fuso.
+- `APPLICATION_FRONTEND_URL`: o endereço pelo qual o sistema será acessado.
+
+O que cada uma faz está em [[Variáveis de ambiente|Variaveis de ambiente]]. O compose só repassa ao server as variáveis do `example.env`; para usar outra, acrescente-a num `compose.override.yaml` (exemplo abaixo). Então suba:
 
 ```bash
 docker compose up -d
 ```
 
-5. Abra <http://localhost:8080>.
+A aplicação fica em `http://localhost:8080` (a porta é a `WEB_PORT`). Siga para o [[Primeiro acesso]]; a senha inicial do administrador sai em `docker compose logs server`.
 
-Os pacotes `ghcr.io/web-budget/server` e `ghcr.io/web-budget/client` precisam estar públicos para o `docker compose up` baixá-los sem login.
+## HTTPS
 
-## Variáveis do `.env`
+O nginx do client escuta em http. Para servir em https, ponha um proxy (Caddy, Traefik, nginx) na frente do `webbudget-client`, que repasse o `X-Forwarded-Proto` e acrescente o endereço do visitante ao `X-Forwarded-For`, e use o endereço público em `APPLICATION_FRONTEND_URL`.
 
-O `example.env` traz todas, com os padrões que funcionam de saída, menos a `MAIL_ENCRYPTION_KEY`, que você gera. As do compose:
+Com dois proxies na frente do server (o seu e o nginx do client), diga ao server para ler o endereço do visitante do `X-Forwarded-For` ([[Modelo de segurança|Modelo de seguranca]]), num `compose.override.yaml` ao lado do `compose.yaml`:
 
-| Variável | Padrão | O que faz |
-|---|---|---|
-| `WEBBUDGET_VERSION` | `latest` | tag das imagens do server e do client |
-| `WEB_PORT` | `8080` | porta da aplicação no host |
-| `TZ` | `America/Sao_Paulo` | fuso do server: decide o "hoje" do financeiro (vencimentos, períodos, avisos) |
-| `APPLICATION_FRONTEND_URL` | `http://localhost:8080` | endereço público, usado nos links dos e-mails e no retorno do login com Google |
-| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | `webbudget`, `sa_webbudget`, `sa_webbudget` | banco; o server recebe os mesmos valores |
-
-As demais (`ADMIN_DEFAULT_PASSWORD`, `TOTP_REQUIRED`, `GOOGLE_*`, `MAIL_ENCRYPTION_KEY`, `MAIL_TIME_ZONE`) são as do server, descritas em [[Variáveis de ambiente|Variaveis de ambiente]].
-
-### E-mail
-
-O servidor de e-mail não vai no `.env`: depois do primeiro acesso, o administrador o configura na tela **Configurações → E-mail**, manda um e-mail de teste e liga o envio, sem reiniciar nada. No `.env` vai só a `MAIL_ENCRYPTION_KEY`, a chave que cifra a senha do SMTP no banco. Gere uma e cole no `.env`:
-
-```bash
-openssl rand -base64 32
+```yaml
+services:
+  server:
+    environment:
+      REMOTE_IP_HEADER: X-Unused-Remote-Ip
+      CLIENT_IP_TRUSTED_PROXY_COUNT: 2
 ```
-
-Guarde a chave: perdê-la ou trocá-la obriga a digitar a senha do SMTP de novo. Sem a chave o server sobe, mas não salva a senha do SMTP.
-
-Enquanto não há servidor salvo, ou com o envio desligado, nenhum e-mail sai (conta, recuperação de senha, avisos de vencimento) e o resto do sistema funciona normalmente. Veja [[E-mail]].
-
-### Fuso
-
-A imagem do server não fixa o fuso da JVM: ele vem da variável `TZ` do container. Mantenha o fuso de quem usa o sistema, porque é ele que define qual é "hoje" para os vencimentos e para o período aberto.
-
-## Primeiro acesso
-
-Na primeira subida, o server cria o usuário `admin@webbudget.com.br`:
-
-- com a senha de `ADMIN_DEFAULT_PASSWORD`, se a variável estiver preenchida;
-- ou com uma senha aleatória, que aparece no log: `docker compose logs server`.
-
-Entre em <http://localhost:8080> e troque a senha depois do primeiro acesso. Com `TOTP_REQUIRED=true` (o padrão), o primeiro acesso pede o cadastro de um aplicativo autenticador. Para um cadastro inicial de centros de custo e classificações, veja [[Sample data]]: o `sample-data/load-sample-data.sh` (ou `.ps1`) usa o container `webbudget-postgres` por padrão, o mesmo deste compose, então roda sem parâmetros contra a instalação.
 
 ## Backup
 
-Os scripts `backup.sh` e `backup.ps1`, na raiz do repositório [web-budget/docker](https://github.com/web-budget/docker), rodam o `pg_dump` dentro do container `webbudget-postgres` e copiam o arquivo para `backups/webbudget-backup-AAAAMMDD-HHMMSS.sql`:
+Os scripts da raiz do `web-budget/docker` rodam o `pg_dump` dentro do container e gravam em `backups/`:
 
 ```bash
-./backup.sh            # só os dados (padrão)
+./backup.sh            # só os dados
 ./backup.sh --full     # schema e dados
 ```
 
-No PowerShell, `./backup.ps1` e `./backup.ps1 --full`. O dump só de dados restaura num banco já migrado (o Liquibase cria o schema na subida); o completo serve à recuperação de desastre. Um nome de container no fim do comando troca o padrão, e `DB_NAME` e `DB_USER` (padrão `webbudget` e `sa_webbudget`) vêm do ambiente. Não há script de restauração.
-
-## Atrás de um proxy HTTPS
-
-O nginx do client escuta em http. Para servir em https, ponha um proxy (Caddy, Traefik, nginx) na frente do container `webbudget-client` e:
-
-- aponte o proxy para a porta 80 do `webbudget-client` (ou para a `WEB_PORT`) e repasse o `X-Forwarded-Proto`;
-- defina `APPLICATION_FRONTEND_URL` com o endereço público (`https://orcamento.exemplo.com.br`), para os links dos e-mails e o retorno do login com Google;
-- o compose já roda o server no perfil `prod` ([[Perfis do Spring]]): o Tomcat lê o endereço real do cliente do `X-Real-IP` que o nginx do client envia, e `CLIENT_IP_TRUSTED_PROXY_COUNT` fica em `0`. Se o proxy da frente é quem apresenta o cliente, ele precisa entregar o endereço real ao nginx do client (por exemplo, trocando `$remote_addr` pelo cabeçalho que ele manda), senão todos os acessos parecem vir do proxy e dividem o bloqueio por endereço. Veja [[Modelo de segurança|Modelo de seguranca]].
+No PowerShell, `./backup.ps1`. Não há script de restauração: para recuperar uma instalação perdida, guarde o dump completo, que recria o banco inteiro.
 
 ## Atualizar
 
-Troque `WEBBUDGET_VERSION` no `.env` pela tag nova e rode:
+Faça um backup, troque `WEBBUDGET_VERSION` pela tag nova e rode:
 
 ```bash
 docker compose pull
 docker compose up -d
 ```
 
-O server aplica as migrações novas do Liquibase na subida. Faça um backup (seção acima) antes de atualizar.
+As migrações do banco rodam sozinhas na subida.
