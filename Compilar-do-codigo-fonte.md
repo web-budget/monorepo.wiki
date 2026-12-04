@@ -14,6 +14,8 @@ cd build-from-source
 docker compose up -d
 ```
 
+Se a política de execução do Windows PowerShell bloquear o script, rode `powershell -ExecutionPolicy Bypass -File ./build-from-source/build.ps1`.
+
 Duas variáveis, no ambiente ou no `build-from-source/.env`, escolhem o código:
 
 - `WEBBUDGET_REF`: a branch ou tag do monorepo a baixar (`main` por padrão).
