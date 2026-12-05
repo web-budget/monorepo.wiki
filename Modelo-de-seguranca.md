@@ -22,7 +22,7 @@ O TOTP, com aplicativo autenticador, é obrigatório por padrão. Depois de um c
 
 Senha, TOTP, troca de senha e cadastro têm limites de tentativa com bloqueio progressivo (HTTP `429`). Senha e TOTP são contados por e-mail **e** endereço, então um atacante bloqueia o próprio endereço, nunca o dono da conta. Os contadores ficam na memória.
 
-Isso depende de o server enxergar o endereço real do visitante. **Atrás de um proxy, configure como ele chega** (perfil `prod` com `REMOTE_IP_HEADER` ou `CLIENT_IP_TRUSTED_PROXY_COUNT`); sem isso, todos os acessos parecem vir do proxy e se bloqueiam juntos.
+Isso depende de o server enxergar o endereço real do visitante. **Atrás de um proxy, configure como ele chega** (perfil `prod` com `REMOTE_IP_HEADER` ou `CLIENT_IP_TRUSTED_PROXY_COUNT`); sem isso, todos os acessos parecem vir do proxy e se bloqueiam juntos. Com a contagem de proxies ligada, o server confia no `X-Forwarded-For`, então ninguém pode alcançar o client sem passar pelo proxy ([[Instalação com Docker|Instalacao com Docker]], seção HTTPS).
 
 ## Dados sensíveis
 

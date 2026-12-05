@@ -31,7 +31,7 @@ A aplicação fica em `http://localhost:8080` (a porta é a `WEB_PORT`). Siga pa
 
 O nginx do client escuta em http. Para servir em https, ponha um proxy (Caddy, Traefik, nginx) na frente do `webbudget-client`, que repasse o `X-Forwarded-Proto` e acrescente o endereço do visitante ao `X-Forwarded-For`, e use o endereço público em `APPLICATION_FRONTEND_URL`.
 
-Com dois proxies na frente do server (o seu e o nginx do client), diga ao server para ler o endereço do visitante do `X-Forwarded-For` ([[Modelo de segurança|Modelo de seguranca]]), num `compose.override.yaml` ao lado do `compose.yaml`:
+Com dois proxies na frente do server (o seu e o nginx do client), diga ao server para ler o endereço do visitante do `X-Forwarded-For` ([[Modelo de segurança|Modelo de seguranca]]) e publique a porta do client só para o próprio host, num `compose.override.yaml` ao lado do `compose.yaml`:
 
 ```yaml
 services:
@@ -39,7 +39,12 @@ services:
     environment:
       REMOTE_IP_HEADER: X-Unused-Remote-Ip
       CLIENT_IP_TRUSTED_PROXY_COUNT: 2
+  client:
+    ports: !override
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
 ```
+
+Todo acesso precisa passar pelo seu proxy: quem chega direto na porta do client escolhe o próprio `X-Forwarded-For` e, com ele, o endereço que os limites de tentativa enxergam. Se o proxy roda em outra máquina, publique a porta normalmente e deixe o firewall aceitar conexões nela só vindas do proxy.
 
 ## Backup
 
