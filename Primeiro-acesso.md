@@ -8,6 +8,27 @@ Na primeira subida, o server cria `admin@webbudget.com.br` com todas as áreas. 
 
 O segundo fator (TOTP) é obrigatório, salvo com `TOTP_REQUIRED=false`: o primeiro login pede para cadastrar um aplicativo autenticador lendo o QR code.
 
+## Senha do administrador perdida
+
+O `admin@webbudget.com.br` não tem recuperação de senha por e-mail: o endereço não é seu. Se outro administrador consegue entrar, ele redefine a senha em **Configurações → Usuários**. Senão, apague a conta no banco e reinicie o server, que a recria como na primeira subida, com a senha de `ADMIN_DEFAULT_PASSWORD` ou uma nova no log, e sem TOTP cadastrado. Exigir acesso ao banco é o que torna esse caminho seguro.
+
+Com a [[instalação com Docker|Instalacao com Docker]], a partir da pasta do `compose.yaml`:
+
+```bash
+docker compose exec -T postgres psql -U sa_webbudget -d webbudget -v ON_ERROR_STOP=1 <<'SQL'
+BEGIN;
+DELETE FROM administration.grants WHERE id_user = (SELECT id FROM administration.users WHERE email = 'admin@webbudget.com.br');
+DELETE FROM administration.trusted_devices WHERE id_user = (SELECT id FROM administration.users WHERE email = 'admin@webbudget.com.br');
+DELETE FROM administration.password_recover_attempts WHERE id_user = (SELECT id FROM administration.users WHERE email = 'admin@webbudget.com.br');
+DELETE FROM administration.account_activation_attempt WHERE id_user = (SELECT id FROM administration.users WHERE email = 'admin@webbudget.com.br');
+DELETE FROM administration.users WHERE email = 'admin@webbudget.com.br';
+COMMIT;
+SQL
+docker compose restart server
+```
+
+Se o usuário ou o banco do Postgres não forem os padrões, troque o `-U` e o `-d`. Em outro PostgreSQL, rode o mesmo SQL com o `psql` e a URL do banco.
+
 ## Configurar o e-mail
 
 Salve o servidor SMTP e ligue o envio em **Configurações → E-mail** ([[E-mail]]).
