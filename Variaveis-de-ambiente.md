@@ -46,10 +46,12 @@ Os limites de tentativa (todos dobram a duração a cada bloqueio repetido):
 | Limite | Variáveis | Padrão |
 |---|---|---|
 | Senha errada, por e-mail e endereço | `LOGIN_LOCKOUT_MAX_ATTEMPTS`, `LOGIN_LOCKOUT_BASE_DURATION` | 5 falhas, 60 s |
-| Código TOTP errado | `TOTP_LOCKOUT_MAX_ATTEMPTS`, `TOTP_LOCKOUT_BASE_DURATION` | 5 falhas, 60 s |
+| Código TOTP errado, por e-mail e endereço | `TOTP_LOCKOUT_MAX_ATTEMPTS`, `TOTP_LOCKOUT_BASE_DURATION` | 5 falhas, 60 s |
+| Código TOTP errado, por conta | `TOTP_ACCOUNT_LOCKOUT_MAX_ATTEMPTS`, `TOTP_ACCOUNT_LOCKOUT_BASE_DURATION`, `TOTP_ACCOUNT_LOCKOUT_FAILURE_WINDOW` | 10 em 24 h, 15 min |
 | Senha atual errada em Minha conta | `PASSWORD_CHANGE_LOCKOUT_MAX_ATTEMPTS`, `PASSWORD_CHANGE_LOCKOUT_BASE_DURATION` | 5 falhas, 60 s |
 | Falhas por endereço | `IP_LOCKOUT_MAX_ATTEMPTS`, `IP_LOCKOUT_BASE_DURATION`, `IP_LOCKOUT_FAILURE_WINDOW` | 20 em 15 min, 60 s |
 | Cadastros por endereço | `REGISTRATION_LIMIT_MAX_ATTEMPTS`, `REGISTRATION_LIMIT_BASE_DURATION`, `REGISTRATION_LIMIT_FAILURE_WINDOW` | 10 em 1 h, 15 min |
+| Pedidos de esqueci a senha por endereço | `RECOVERY_LIMIT_MAX_ATTEMPTS`, `RECOVERY_LIMIT_BASE_DURATION`, `RECOVERY_LIMIT_FAILURE_WINDOW` | 10 em 1 h, 15 min |
 
 ## Login com Google
 
