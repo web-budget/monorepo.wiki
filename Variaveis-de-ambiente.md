@@ -11,6 +11,7 @@ O server lê a configuração do ambiente. Os padrões, em `server/src/main/reso
 | `SPRING_PROFILES_ACTIVE` | nenhum | perfil ativo (abaixo) |
 | `TZ` | o do sistema | fuso da JVM, que decide o "hoje" dos vencimentos e do período atual |
 | `SCHEDULING_ENABLED` | `true` | liga as tarefas agendadas, como os avisos de vencimento |
+| `GRAVATAR_ENABLED` | `true` | mostra a foto do [Gravatar](https://gravatar.com) no avatar de quem está logado; ligado, o server envia ao Gravatar o hash SHA-256 do e-mail dessa pessoa (o navegador não fala com o Gravatar) |
 
 ## Banco de dados
 
